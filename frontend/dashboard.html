@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Aatmanirbhar Nari</title>
+  <style>
+    /* MODERN DESIGN SYSTEM */
+    :root {
+      --bg-gradient: linear-gradient(135deg, #FBF8F3 0%, #F5EBE1 100%);
+      --primary: #B32A4E;
+      --primary-light: #FCEFF2;
+      --accent: #E67E22;
+      --text-main: #2C2C2C;
+      --text-muted: #7F8C8D;
+      --card-shadow: 0 10px 30px rgba(179, 42, 78, 0.04), 0 1px 8px rgba(0,0,0,0.04);
+      --hover-shadow: 0 20px 40px rgba(179, 42, 78, 0.12), 0 1px 10px rgba(0,0,0,0.06);
+    }
+
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      letter-spacing: -0.2px;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(179, 42, 78, 0.1);
+    }
+
+    .navbar .logo {
+      color: var(--primary);
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* LANGUAGE TOGGLE */
+    .lang-toggle {
+      display: flex;
+      background: #F0E6DD;
+      border-radius: 30px;
+      padding: 4px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      background: transparent;
+      color: var(--text-main);
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 10px rgba(179, 42, 78, 0.2);
+    }
+
+    .logout-btn {
+      background: transparent;
+      color: #C0392B;
+      border: 1.5px solid rgba(192, 57, 43, 0.2);
+      padding: 8px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .logout-btn:hover {
+      background: #FDEDEC;
+      border-color: #C0392B;
+      transform: translateY(-1px);
+    }
+
+    /* WELCOME BANNER */
+    .welcome-banner {
+      background: linear-gradient(135deg, #75172F 0%, #B32A4E 50%, #E67E22 100%);
+      padding: 70px 40px;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 40px;
+      box-shadow: 0 10px 30px rgba(117, 23, 47, 0.15);
+    }
+
+    .welcome-banner::before, .welcome-banner::after {
+      content: "🌸";
+      position: absolute;
+      font-size: 10rem;
+      opacity: 0.06;
+      animation: rotateFlower 20s linear infinite;
+    }
+
+    .welcome-banner::before { top: -30px; left: -30px; }
+    .welcome-banner::after { bottom: -30px; right: -30px; }
+
+    @keyframes rotateFlower {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .welcome-banner h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -1px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .welcome-banner p {
+      font-size: 16px;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    /* MAIN CONTAINER */
+    .main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 60px 24px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(179, 42, 78, 0.15);
+    }
+
+    /* STATS ROW */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-bottom: 45px;
+    }
+
+    .stat-box {
+      background: white;
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+
+    .stat-box:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--hover-shadow);
+    }
+
+    .stat-box .stat-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05));
+    }
+
+    .stat-box p {
+      font-size: 14px;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    /* CARD GRID */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .dash-card {
+      background: white;
+      border-radius: 24px;
+      padding: 35px 24px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+      text-decoration: none;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.7);
+      position: relative;
+    }
+
+    .dash-card::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 40px;
+      height: 5px;
+      border-radius: 10px 10px 0 0;
+      background: transparent;
+    }
+
+    .dash-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--hover-shadow);
+    }
+
+    .dash-card .icon {
+      font-size: 3rem;
+      margin-bottom: 18px;
+      background: #F9F5F0;
+      width: 75px;
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .dash-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .dash-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    /* CARD UNIQUE HIGHLIGHTS */
+    .card-orange::after { background: #E8650A; }
+    .card-orange:hover .icon { background: #FFF5EE; }
+
+    .card-purple::after { background: #8E44AD; }
+    .card-purple:hover .icon { background: #F5EEF8; }
+
+    .card-teal::after { background: #16A085; }
+    .card-teal:hover .icon { background: #E8F8F5; }
+
+    .card-green::after { background: #2D6A4F; }
+    .card-green:hover .icon { background: #E8F5E9; }
+
+    .card-blue::after { background: #2980B9; }
+    .card-blue:hover .icon { background: #EBF5FB; }
+
+    .card-yellow::after { background: #F39C12; }
+    .card-yellow:hover .icon { background: #FEF9E7; }
+
+    .card-red::after { background: #C0392B; }
+    .card-red:hover .icon { background: #FDEDEC; }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 35px;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      border-top: 1px solid rgba(179, 42, 78, 0.1);
+      background: rgba(255, 255, 255, 0.4);
+      margin-top: 40px;
+    }
+
+    /* ===================== */
+    /* MOBILE RESPONSIVE      */
+    /* ===================== */
+
+    @media (max-width: 768px) {
+      .navbar { padding: 12px 16px; }
+      .navbar .logo { font-size: 1.1rem; }
+      .lang-btn { padding: 6px 10px; font-size: 11px; }
+      .logout-btn { padding: 6px 12px; font-size: 11px; }
+      .welcome-banner { padding: 40px 20px; margin-bottom: 25px; }
+      .welcome-banner h1 { font-size: 1.5rem; }
+      .welcome-banner p { font-size: 12.5px; }
+      .main { padding: 0 16px 40px 16px; }
+      .section-title { font-size: 11px; margin-bottom: 14px; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 30px; }
+      .stat-box { padding: 16px 10px; border-radius: 14px; }
+      .stat-box .stat-icon { font-size: 1.6rem; margin-bottom: 6px; }
+      .stat-box p { font-size: 11.5px; }
+      .card-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .dash-card { padding: 18px 10px; border-radius: 16px; }
+      .dash-card .icon { width: 50px; height: 50px; font-size: 1.7rem; margin-bottom: 10px; }
+      .dash-card h3 { font-size: 0.85rem; margin-bottom: 4px; }
+      .dash-card p { font-size: 10px; line-height: 1.3; }
+      .footer { padding: 20px; font-size: 11px; }
+    }
+
+    @media (max-width: 400px) {
+      .navbar-right { gap: 8px; }
+      .lang-toggle { padding: 3px; }
+      .welcome-banner h1 { font-size: 1.3rem; }
+      .card-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .dash-card { padding: 15px 8px; }
+      .dash-card .icon { width: 44px; height: 44px; font-size: 1.4rem; }
+      .dash-card h3 { font-size: 0.78rem; }
+      .dash-card p { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <div class="logo">🌸 Aatmanirbhar Nari</div>
+
+  <div class="navbar-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en', this)">
+        🇬🇧 EN
+      </button>
+      <button class="lang-btn" onclick="setLang('hi', this)">
+        🇮🇳 हिंदी
+      </button>
+    </div>
+
+    <button class="logout-btn" onclick="logout()">
+      🚪 <span id="logoutTxt">Logout</span>
+    </button>
+  </div>
+</div>
+
+<div class="welcome-banner">
+  <h1 id="welcome">Loading...</h1>
+  <p id="tagline">Apna business manage karo aur aage badho 🚀</p>
+</div>
+
+<div class="main">
+
+  <div class="section-title" id="overviewTxt">Overview</div>
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-icon">🌸</div>
+      <p id="s1">Welcome Back</p>
+    </div>
+    <div class="stat-box">
+      <div class="stat-icon">✅</div>
+      <p id="s2">Account Active</p>
+    </div>
+    <div class="stat-box">
+      <div class="stat-icon">Free</div>
+      <p id="s3">Free Forever</p>
+    </div>
+    <div class="stat-box">
+      <div class="stat-icon">🇮🇳</div>
+      <p id="s4">Made in India</p>
+    </div>
+  </div>
+
+  <div class="section-title" id="quickTxt">Quick Actions</div>
+  <div class="card-grid">
+
+    <a href="business.html" class="dash-card card-orange">
+      <span class="icon">➕</span>
+      <h3 id="c1">Create Business</h3>
+      <p id="c1p">Create new business profile</p>
+    </a>
+
+    <a href="my-businesses.html" class="dash-card card-purple">
+      <span class="icon">🏢</span>
+      <h3 id="c2">My Businesses</h3>
+      <p id="c2p">View your businesses</p>
+    </a>
+
+    <a href="inquiry-inbox.html" class="dash-card card-teal">
+      <span class="icon">📩</span>
+      <h3 id="c3">Inquiry Inbox</h3>
+      <p id="c3p">View customer messages</p>
+    </a>
+
+    <a href="business-list.html" class="dash-card card-green">
+      <span class="icon">🔍</span>
+      <h3 id="c4">Browse Businesses</h3>
+      <p id="c4p">Explore all businesses</p>
+    </a>
+
+    <a href="profile.html" class="dash-card card-blue">
+      <span class="icon">👤</span>
+      <h3 id="c5">My Profile</h3>
+      <p id="c5p">View your profile</p>
+    </a>
+
+    <a href="guidance.html" class="dash-card card-teal">
+      <span class="icon">📚</span>
+      <h3 id="c6">Business Guidance</h3>
+      <p id="c6p">Setup, pricing and tips</p>
+    </a>
+
+    <a href="marketing.html" class="dash-card card-yellow">
+      <span class="icon">📢</span>
+      <h3 id="c7">Marketing Tips</h3>
+      <p id="c7p">Promote your business</p>
+    </a>
+
+    <a href="admin.html" class="dash-card card-red">
+      <span class="icon">🛡️</span>
+      <h3 id="c8">Admin Panel</h3>
+      <p id="c8p">Approve businesses</p>
+    </a>
+
+  </div>
+</div>
+
+<div class="footer" id="footerTxt">
+  © 2026 Aatmanirbhar Nari — Empowering Women Entrepreneurs 🇮🇳
+</div>
+
+<script>
+  // CHECK LOGIN
+  const user = localStorage.getItem("user");
+  if (!user) window.location.href = "login.html";
+
+  let parsedUser = null;
+  try {
+    parsedUser = JSON.parse(user);
+  } catch(e) {
+    localStorage.clear();
+    window.location.href = "login.html";
+  }
+
+  // LANGUAGE DATA
+  const langData = {
+    en: {
+      welcome: "Welcome back, " + (parsedUser ? parsedUser.name : "User") + " 👋",
+      tagline: "Manage your business and grow faster 🚀",
+      overviewTxt: "Overview",
+      quickTxt: "Quick Actions",
+      logoutTxt: "Logout",
+      s1: "Welcome Back",
+      s2: "Account Active",
+      s3: "Free Forever",
+      s4: "Made in India",
+      c1: "Create Business",
+      c1p: "Create new business profile",
+      c2: "My Businesses",
+      c2p: "View your businesses",
+      c3: "Inquiry Inbox",
+      c3p: "View customer messages",
+      c4: "Browse Businesses",
+      c4p: "Explore all businesses",
+      c5: "My Profile",
+      c5p: "View your profile",
+      c6: "Business Guidance",
+      c6p: "Setup, pricing and tips",
+      c7: "Marketing Tips",
+      c7p: "Promote your business",
+      c8: "Admin Panel",
+      c8p: "Approve businesses",
+      footerTxt: "© 2026 Aatmanirbhar Nari — Empowering Women Entrepreneurs 🇮🇳"
+    },
+    hi: {
+      welcome: (parsedUser ? parsedUser.name : "यूज़र") + " जी, वापसी पर स्वागत है 👋",
+      tagline: "अपना बिज़नेस मैनेज करें और आगे बढ़ें 🚀",
+      overviewTxt: "सारांश",
+      quickTxt: "त्वरित विकल्प",
+      logoutTxt: "लॉग आउट",
+      s1: "वापसी पर स्वागत",
+      s2: "खाता सक्रिय",
+      s3: "हमेशा मुफ्त",
+      s4: "भारत में निर्मित",
+      c1: "बिज़नेस बनाएं",
+      c1p: "नया बिज़नेस प्रोफाइल बनाएं",
+      c2: "मेरे बिज़नेस",
+      c2p: "अपने बिज़नेस देखें",
+      c3: "संदेश बॉक्स",
+      c3p: "ग्राहक संदेश देखें",
+      c4: "बिज़नेस खोजें",
+      c4p: "सभी बिज़नेस देखें",
+      c5: "मेरी प्रोफाइल",
+      c5p: "अपनी प्रोफाइल देखें",
+      c6: "बिज़नेस मार्गदर्शन",
+      c6p: "सेटअप, मूल्य और टिप्स",
+      c7: "मार्केटिंग टिप्स",
+      c7p: "अपना बिज़नेस प्रमोट करें",
+      c8: "एडमिन पैनल",
+      c8p: "बिज़नेस अप्रूव करें",
+      footerTxt: "© 2026 आत्मनिर्भर नारी — महिला उद्यमियों को सशक्त बनाना 🇮🇳"
+    }
+  };
+
+  // APPLY LANGUAGE
+  function applyLang(lang) {
+    const t = langData[lang];
+    for (let key in t) {
+      const el = document.getElementById(key);
+      if (el) el.innerText = t[key];
+    }
+    localStorage.setItem("lang", lang);
+  }
+
+  // TOGGLE BUTTON
+  function setLang(lang, el) {
+    document.querySelectorAll(".lang-btn").forEach(b =>
+      b.classList.remove("active")
+    );
+    el.classList.add("active");
+    applyLang(lang);
+  }
+
+  // LOGOUT
+  function logout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+  }
+
+  // ON LOAD
+  window.onload = () => {
+    const saved = localStorage.getItem("lang") || "en";
+    const btns = document.querySelectorAll(".lang-btn");
+    btns.forEach(b => b.classList.remove("active"));
+    if (saved === "hi") {
+      btns[1].classList.add("active");
+    } else {
+      btns[0].classList.add("active");
+    }
+    applyLang(saved);
+
+    // 🛡️ STEP 2 UI HIDER: AGAR USER ADMIN NAHI HAI TOH CARD HIDE KARO
+    if (parsedUser && parsedUser.role !== "admin") {
+      const adminCard = document.querySelector('a[href="admin.html"]');
+      if (adminCard) {
+        adminCard.style.display = "none"; // Admin card ko chupaye rakhega
+      }
+    }
+  };
+</script>
+
+</body>
+</html>

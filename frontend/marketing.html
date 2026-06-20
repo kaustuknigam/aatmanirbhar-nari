@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketing Tips - Aatmanirbhar Nari</title>
+  <style>
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #FDF6EC, #F9EFE3);
+      min-height: 100vh;
+      color: #2D2D2D;
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(179, 42, 78, 0.1);
+    }
+
+     .navbar .logo {
+      color: #B32A4E;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .navbar .back-btn {
+      background: white;
+      color: #B32A4E;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .navbar .back-btn:hover {
+      background: #FDF2F4;
+      transform: translateY(-1px);
+    }
+
+    .page-header {
+      background: linear-gradient(135deg, #75172F 0%, #B32A4E 100%);
+      padding: 50px 30px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 10px 30px rgba(117, 23, 47, 0.1);
+    }
+    .page-header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .page-header p {
+      font-size: 16px;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto 25px;
+      line-height: 1.5;
+    }
+
+    /* LANGUAGE TOGGLE */
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(5px);
+      border-radius: 25px;
+      padding: 4px;
+      gap: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .lang-btn {
+      padding: 8px 22px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      background: transparent;
+      color: white;
+      transition: all 0.3s ease;
+    }
+
+    .lang-btn.active {
+      background: white;
+      color: #B32A4E;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    /* LANGUAGE CONTENT */
+    .lang-hi { display: none; }
+    .lang-en { display: block; }
+    body.hindi .lang-hi { display: block; }
+    body.hindi .lang-en { display: none; }
+
+    .main {
+      max-width: 950px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      color: #8A767A;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 15px;
+      margin-top: 30px;
+    }
+
+    /* TAB ROW */
+    .tab-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .tab-btn {
+      padding: 12px 24px;
+      border: 1px solid rgba(179, 42, 78, 0.15);
+      border-radius: 25px;
+      background: white;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #666;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 6px rgba(179, 42, 78, 0.03);
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: #B32A4E;
+      color: white;
+      border-color: #B32A4E;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(179, 42, 78, 0.25);
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* TIP CARD */
+    .tip-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 30px rgba(179, 42, 78, 0.05);
+      border: 1px solid rgba(179, 42, 78, 0.08);
+      border-left: 6px solid #B32A4E;
+    }
+
+    .tip-card h3 {
+      font-size: 1.25rem;
+      color: #1C1C1C;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .tip-card p {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    /* TIPS GRID */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .tip-item {
+      background: #FAF4F5;
+      border: 1px solid rgba(179, 42, 78, 0.05);
+      border-radius: 14px;
+      padding: 22px 18px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .tip-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(179, 42, 78, 0.08);
+      background: #FDF2F4;
+    }
+
+    .tip-item .tip-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .tip-item h4 {
+      font-size: 15px;
+      color: #1C1C1C;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .tip-item p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* CHECKLIST */
+    .checklist {
+      list-style: none;
+      padding: 0;
+    }
+
+    .checklist li {
+      padding: 12px 0;
+      border-bottom: 1px solid #FAF0F2;
+      font-size: 14.5px;
+      color: #4A4A4A;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      line-height: 1.6;
+    }
+
+    .checklist li:last-child {
+      border-bottom: none;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      font-weight: bold;
+      color: white;
+      background: #B32A4E;
+      font-size: 10px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* HIGHLIGHT BOX */
+    .highlight-box {
+      background: #FDF2F4;
+      border-left: 4px solid #B32A4E;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 25px;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.8;
+    }
+
+    .highlight-box h4 {
+      color: #B32A4E;
+      margin-bottom: 8px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* PLATFORM CARDS */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .platform-card {
+      background: #FAF4F5;
+      border-radius: 14px;
+      padding: 22px 16px;
+      text-align: center;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .platform-card:hover {
+      border-color: #B32A4E;
+      background: #FDF2F4;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(179, 42, 78, 0.08);
+    }
+
+    .platform-card .p-icon {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .platform-card h4 {
+      font-size: 15px;
+      color: #1C1C1C;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .platform-card p {
+      font-size: 12px;
+      color: #777;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #8A767A;
+      font-size: 13px;
+      margin-top: 40px;
+      border-top: 1px solid rgba(179, 42, 78, 0.1);
+      letter-spacing: 0.5px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">🌸 Aatmanirbhar Nari</div>
+  <button class="back-btn" onclick="window.location.href='dashboard.html'">
+    ← Dashboard
+  </button>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <h1>📢 Marketing Tips</h1>
+
+  <p class="lang-en">
+    Learn how to promote your business,
+    reach more customers and grow your income
+  </p>
+  <p class="lang-hi">
+    जानें कैसे अपने व्यवसाय को बढ़ावा दें,
+    अधिक ग्राहक पाएं और अपनी आय बढ़ाएं
+  </p>
+
+  <!-- LANGUAGE TOGGLE -->
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en', this)">
+      🇬🇧 English
+    </button>
+    <button class="lang-btn" onclick="setLang('hi', this)">
+      🇮🇳 हिंदी
+    </button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TABS -->
+  <div class="section-title">
+    <span class="lang-en">Select Topic</span>
+    <span class="lang-hi">विषय चुनें</span>
+  </div>
+
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="showTab('social', this)">
+      📱 Social Media
+    </button>
+    <button class="tab-btn" onclick="showTab('whatsapp', this)">
+      💬 WhatsApp
+    </button>
+    <button class="tab-btn" onclick="showTab('branding', this)">
+      🎨 Branding
+    </button>
+    <button class="tab-btn" onclick="showTab('customers', this)">
+      👥 Customers
+    </button>
+    <button class="tab-btn" onclick="showTab('free', this)">
+      🆓 Free Tools
+    </button>
+  </div>
+
+  <!-- =================== -->
+  <!-- SOCIAL MEDIA -->
+  <!-- =================== -->
+  <div id="social" class="tab-content active">
+
+    <div class="tip-card">
+      <h3 class="lang-en">📱 Social Media Marketing</h3>
+      <h3 class="lang-hi">📱 सोशल मीडिया मार्केटिंग</h3>
+
+      <div class="platform-grid">
+
+        <div class="platform-card">
+          <div class="p-icon">📸</div>
+          <h4>Instagram</h4>
+          <p class="lang-en">Post photos & reels of your work daily</p>
+          <p class="lang-hi">रोज काम की फोटो और रील्स पोस्ट करें</p>
+        </div>
+
+        <div class="platform-card">
+          <div class="p-icon">👍</div>
+          <h4>Facebook</h4>
+          <p class="lang-en">Join local groups and share your services</p>
+          <p class="lang-hi">स्थानीय समूहों में शामिल हों और सेवाएं साझा करें</p>
+        </div>
+
+        <div class="platform-card">
+          <div class="p-icon">🎥</div>
+          <h4>YouTube</h4>
+          <p class="lang-en">Make short videos showing your work process</p>
+          <p class="lang-hi">काम की प्रक्रिया दिखाने वाले छोटे वीडियो बनाएं</p>
+        </div>
+
+        <div class="platform-card">
+          <div class="p-icon">🎵</div>
+          <h4>YouTube Shorts</h4>
+          <p class="lang-en">60 second videos get maximum reach</p>
+          <p class="lang-hi">60 सेकंड के वीडियो से अधिक पहुंच मिलती है</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <h3 class="lang-en">📸 Instagram Tips</h3>
+      <h3 class="lang-hi">📸 Instagram टिप्स</h3>
+
+      <ul class="checklist lang-en">
+        <li>Post at least 1 photo/reel daily</li>
+        <li>Use local hashtags like #LucknowFood #JaipurTailoring</li>
+        <li>Show before/after transformation photos</li>
+        <li>Post customer testimonials as stories</li>
+        <li>Reply to every comment and DM quickly</li>
+        <li>Use trending audio in reels for more reach</li>
+        <li>Post at 8-10am or 7-9pm for max engagement</li>
+      </ul>
+
+      <ul class="checklist lang-hi">
+        <li>रोज कम से कम 1 फोटो/रील पोस्ट करें</li>
+        <li>स्थानीय हैशटैग जैसे #LucknowFood #JaipurTailoring इस्तेमाल करें</li>
+        <li>पहले/बाद की तस्वीरें दिखाएं</li>
+        <li>ग्राहकों की प्रतिक्रिया stories में पोस्ट करें</li>
+        <li>हर comment और DM का जल्दी जवाब दें</li>
+        <li>अधिक reach के लिए reels में ट्रेंडिंग ऑडियो इस्तेमाल करें</li>
+        <li>अधिकतम engagement के लिए सुबह 8-10 या शाम 7-9 बजे पोस्ट करें</li>
+      </ul>
+
+      <div class="highlight-box">
+        <h4 class="lang-en">💡 Pro Tip</h4>
+        <h4 class="lang-hi">💡 प्रो टिप</h4>
+        <span class="lang-en">
+          Use <b>Canva</b> (free) to make beautiful posts.
+          No design skills needed!
+        </span>
+        <span class="lang-hi">
+          सुंदर पोस्ट बनाने के लिए <b>Canva</b> (मुफ्त) इस्तेमाल करें।
+          डिजाइन की जानकारी जरूरी नहीं!
+        </span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =================== -->
+  <!-- WHATSAPP -->
+  <!-- =================== -->
+  <div id="whatsapp" class="tab-content">
+
+    <div class="tip-card">
+      <h3 class="lang-en">💬 WhatsApp Marketing Tips</h3>
+      <h3 class="lang-hi">💬 WhatsApp मार्केटिंग टिप्स</h3>
+
+      <div class="tips-grid">
+
+        <div class="tip-item">
+          <div class="tip-icon">📋</div>
+          <h4 class="lang-en">Business Profile</h4>
+          <h4 class="lang-hi">बिजनेस प्रोफाइल</h4>
+          <p class="lang-en">Setup WhatsApp Business with your services info</p>
+          <p class="lang-hi">अपनी सेवाओं की जानकारी के साथ WhatsApp Businessं सेटअप करें</p>
+        </div>
+
+        <div class="tip-item">
+          <div class="tip-icon">📢</div>
+          <h4 class="lang-en">Broadcast List</h4>
+          <h4 class="lang-hi">ब्रॉडकास्ट लिस्ट</h4>
+          <p class="lang-en">Send offers to all customers at once</p>
+          <p class="lang-hi">एक बार में सभी ग्राहकों को ऑफर भेजें</p>
+        </div>
+
+        <div class="tip-item">
+          <div class="tip-icon">💬</div>
+          <h4 class="lang-en">Status Updates</h4>
+          <h4 class="lang-hi">स्टेटस अपडेट</h4>
+          <p class="lang-en">Post daily work photos as WhatsApp status</p>
+          <p class="lang-hi">रोज काम की तस्वीरें WhatsApp status पर डालें</p>
+        </div>
+
+        <div class="tip-item">
+          <div class="tip-icon">👥</div>
+          <h4 class="lang-en">Groups</h4>
+          <h4 class="lang-hi">समूह</h4>
+          <p class="lang-en">Create customer group for updates and offers</p>
+          <p class="lang-hi">अपडेट और ऑफर के लिए ग्राहक समूह बनाएं</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <h3 class="lang-en">📱 WhatsApp Business Features</h3>
+      <h3 class="lang-hi">📱 WhatsApp Business के फीचर</h3>
+
+      <ul class="checklist lang-en">
+        <li>Set up catalogue with your products/services and prices</li>
+        <li>Use quick replies for common questions</li>
+        <li>Set greeting message for new customers</li>
+        <li>Set away message when you are busy</li>
+        <li>Use labels to organise customers (new, regular, VIP)</li>
+        <li>Share your WhatsApp Business link everywhere</li>
+      </ul>
+
+      <ul class="checklist lang-hi">
+        <li>अपने उत्पादों/सेवाओं और कीमतों के साथ catalogue सेट करें</li>
+        <li>सामान्य प्रश्नों के लिए quick replies का उपयोग करें</li>
+        <li>नए ग्राहकों के लिए greeting message सेट करें</li>
+        <li>व्यस्त होने पर away message सेट करें</li>
+        <li>ग्राहकों को व्यवस्थित करने के लिए labels इस्तेमाल करें</li>
+        <li>अपना WhatsApp Business link हर जगह शेयर करें</li>
+      </ul>
+
+      <div class="highlight-box">
+        <h4 class="lang-en">💡 Download WhatsApp Business</h4>
+        <h4 class="lang-hi">💡 WhatsApp Business डाउनलोड करें</h4>
+        <span class="lang-en">
+          Free app available on Play Store.
+          Separate from personal WhatsApp.
+          More professional features!
+        </span>
+        <span class="lang-hi">
+          Play Store पर मुफ्त उपलब्ध।
+          व्यक्तिगत WhatsApp से अलग।
+          अधिक professional features!
+        </span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =================== -->
+  <!-- BRANDING -->
+  <!-- =================== -->
+  <div id="branding" class="tab-content">
+
+    <div class="tip-card">
+      <h3 class="lang-en">🎨 Build Your Brand Identity</h3>
+      <h3 class="lang-hi">🎨 अपनी ब्रांड पहचान बनाएं</h3>
+
+      <div class="tips-grid">
+
+        <div class="tip-item">
+          <div class="tip-icon">🏷️</div>
+          <h4 class="lang-en">Business Name</h4>
+          <h4 class="lang-hi">व्यवसाय का नाम</h4>
+          <p class="lang-en">Choose a simple, memorable name</p>
+          <p class="lang-hi">एक सरल, यादगार नाम चुनें</p>
+        </div>
+
+        <div class="tip-item">
+          <div class="tip-icon">🎨</div>
+          <h4 class="lang-en">Logo</h4>
+          <h4 class="lang-hi">लोगो</h4>
+          <p class="lang-en">Make free logo on Canva</p>
+          <p class="lang-hi">Canva पर मुफ्त लोगो बनाएं</p>
+        </div>
+
+        <div class="tip-item">
+          <div class="tip-icon">🎨</div>
+          <h4 class="lang-en">Colors</h4>
+          <h4 class="lang-hi">रंग</h4>
+          <p class="lang-en">Pick 2-3 colors and use consistently</p>
+          <p class="lang-hi">2-3 रंग चुनें और हमेशा वही इस्तेमाल करें</p>
+        </div>
+
+        <div class="tip-item">
+          <div class="tip-icon">📝</div>
+          <h4 class="lang-en">Tagline</h4>
+          <h4 class="lang-hi">टैगलाइन</h4>
+          <p class="lang-en">1 line that describes your service</p>
+          <p class="lang-hi">1 लाइन जो आपकी सेवा बताए</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <h3 class="lang-en">✅ Branding Checklist</h3>
+      <h3 class="lang-hi">✅ ब्रांडिंग चेकलिस्ट</h3>
+
+      <ul class="checklist lang-en">
+        <li>Create a professional business name</li>
+        <li>Design a simple logo using Canva (free)</li>
+        <li>Choose 2-3 brand colors and stick to them</li>
+        <li>Write a short tagline for your business</li>
+        <li>Use same name on all platforms (Instagram, WhatsApp, etc.)</li>
+        <li>Add your logo to every photo you post</li>
+        <li>Keep your profile photo consistent everywhere</li>
+        <li>Create a standard price list and share it</li>
+      </ul>
+
+      <ul class="checklist lang-hi">
+        <li>एक professional business नाम बनाएं</li>
+        <li>Canva (मुफ्त) से एक सरल लोगो डिजाइन करें</li>
+        <li>2-3 brand रंग चुनें और उनसे चिपके रहें</li>
+        <li>अपने व्यवसाय के लिए एक छोटी tagline लिखें</li>
+        <li>सभी platforms पर एक ही नाम इस्तेमाल करें</li>
+        <li>हर पोस्ट की गई फोटो में अपना लोगो जोड़ें</li>
+        <li>हर जगह profile photo एक जैसी रखें</li>
+        <li>एक standard price list बनाएं और शेयर करें</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- =================== -->
+  <!-- CUSTOMERS -->
+  <!-- =================== -->
+  <div id="customers" class="tab-content">
+
+    <div class="tip-card">
+      <h3 class="lang-en">👥 How to Get More Customers?</h3>
+      <h3 class="lang-hi">👥 अधिक ग्राहक कैसे पाएं?</h3>
+
+      <div class="tips-grid">
+
+        <div class="tip-item">
+          <div class="tip-icon">🗣️</div>
+          <h4 class="lang-en">Word of Mouth</h4>
+          <h4 class="lang-hi">मुंह की बात</h4>
+          <p class="lang-en">Ask happy customers to refer friends</p>
+          <p class="lang-hi">खुश ग्राहकों से दोस्तों को refer करने को कहें</p>
+        </div>
+
+        <div class="tip-item">
+          <div class="tip-icon">🎁</div>
+          <h4 class="lang-en">Offers & Discounts</h4>
+          <h4 class="lang-hi">ऑफर और छूट</h4>
+          <p class="lang-en">Give first order discount to new customers</p>
+          <p class="lang-hi">नए ग्राहकों को पहले ऑर्डर पर छूट दें</p>
+        </div>
+
+        <div class="tip-item">
+          <div class="tip-icon">⭐</div>
+          <h4 class="lang-en">Reviews</h4>
+          <h4 class="lang-hi">समीक्षाएं</h4>
+          <p class="lang-en">Ask customers to leave Google reviews</p>
+          <p class="lang-hi">ग्राहकों से Google reviews देने को कहें</p>
+        </div>
+
+        <div class="tip-item">
+          <div class="tip-icon">🤝</div>
+          <h4 class="lang-en">Partnerships</h4>
+          <h4 class="lang-hi">साझेदारी</h4>
+          <p class="lang-en">Partner with nearby shops for referrals</p>
+          <p class="lang-hi">referrals के लिए पास की दुकानों से साझेदारी करें</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <h3 class="lang-en">🌟 Customer Retention Tips</h3>
+      <h3 class="lang-hi">🌟 ग्राहक बनाए रखने के टिप्स</h3>
+
+      <ul class="checklist lang-en">
+        <li>Always deliver on time — punctuality builds trust</li>
+        <li>Ask for feedback after every order</li>
+        <li>Remember regular customers by name</li>
+        <li>Give small gifts or discounts on festivals</li>
+        <li>Send birthday wishes to loyal customers</li>
+        <li>Create loyalty rewards (10th order free etc.)</li>
+        <li>Always be polite and professional</li>
+      </ul>
+
+      <ul class="checklist lang-hi">
+        <li>हमेशा समय पर deliver करें — समय की पाबंदी विश्वास बनाती है</li>
+        <li>हर ऑर्डर के बाद feedback मांगें</li>
+        <li>नियमित ग्राहकों को नाम से याद रखें</li>
+        <li>त्योहारों पर छोटे उपहार या छूट दें</li>
+        <li>वफादार ग्राहकों को जन्मदिन की बधाई भेजें</li>
+        <li>loyalty rewards बनाएं (10वां ऑर्डर मुफ्त आदि)</li>
+        <li>हमेशा विनम्र और professional रहें</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- =================== -->
+  <!-- FREE TOOLS -->
+  <!-- =================== -->
+  <div id="free" class="tab-content">
+
+    <div class="tip-card">
+      <h3 class="lang-en">🆓 Free Marketing Tools</h3>
+      <h3 class="lang-hi">🆓 मुफ्त मार्केटिंग टूल्स</h3>
+
+      <div class="platform-grid">
+
+        <div class="platform-card">
+          <div class="p-icon">🎨</div>
+          <h4>Canva</h4>
+          <p class="lang-en">Free design tool for posts, logos, banners</p>
+          <p class="lang-hi">पोस्ट, लोगो, बैनर के लिए मुफ्त डिजाइन टूल</p>
+        </div>
+
+        <div class="platform-card">
+          <div class="p-icon">📊</div>
+          <h4>Google Business</h4>
+          <p class="lang-en">Free local listing on Google Maps</p>
+          <p class="lang-hi">Google Maps पर मुफ्त local listing</p>
+        </div>
+
+        <div class="platform-card">
+          <div class="p-icon">💬</div>
+          <h4>WhatsApp Business</h4>
+          <p class="lang-en">Free business messaging and catalogue</p>
+          <p class="lang-hi">मुफ्त business messaging और catalogue</p>
+        </div>
+
+        <div class="platform-card">
+          <div class="p-icon">📸</div>
+          <h4>Instagram</h4>
+          <p class="lang-en">Free photo/video sharing platform</p>
+          <p class="lang-hi">मुफ्त photo/video sharing platform</p>
+        </div>
+
+        <div class="platform-card">
+          <div class="p-icon">🎬</div>
+          <h4>CapCut</h4>
+          <p class="lang-en">Free video editing for reels</p>
+          <p class="lang-hi">reels के लिए मुफ्त video editing</p>
+        </div>
+
+        <div class="platform-card">
+          <div class="p-icon">📧</div>
+          <h4>Gmail</h4>
+          <p class="lang-en">Free professional email for business</p>
+          <p class="lang-hi">business के लिए मुफ्त professional email</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <h3 class="lang-en">📋 Free Marketing Checklist</h3>
+      <h3 class="lang-hi">📋 मुफ्त मार्केटिंग चेकलिस्ट</h3>
+
+      <ul class="checklist lang-en">
+        <li>Create free Instagram business account</li>
+        <li>Download WhatsApp Business app</li>
+        <li>Register on Google Business Profile (free)</li>
+        <li>Create free Canva account for designs</li>
+        <li>Make a YouTube channel for your work videos</li>
+        <li>Join local Facebook groups and post your services</li>
+        <li>List on this portal — Aatmanirbhar Nari (free!)</li>
+        <li>Ask 5 happy customers to refer you to friends</li>
+      </ul>
+
+      <ul class="checklist lang-hi">
+        <li>मुफ्त Instagram business account बनाएं</li>
+        <li>WhatsApp Business app डाउनलोड करें</li>
+        <li>Google Business Profile पर (मुफ्त) register करें</li>
+        <li>designs के लिए मुफ्त Canva account बनाएं</li>
+        <li>अपने काम के videos के लिए YouTube channel बनाएं</li>
+        <li>local Facebook groups में शामिल हों और सेवाएं पोस्ट करें</li>
+        <li>इस portal पर list करें — Aatmanirbhar Nari (मुफ्त!)</li>
+        <li>5 खुश ग्राहकों से दोस्तों को refer करने को कहें</li>
+      </ul>
+
+      <div class="highlight-box">
+        <h4 class="lang-en">💡 Remember</h4>
+        <h4 class="lang-hi">💡 याद रखें</h4>
+        <span class="lang-en">
+          You don't need money to start marketing!
+          Consistency is the key —
+          post daily, engage with customers,
+          and results will come in 30-60 days.
+        </span>
+        <span class="lang-hi">
+          मार्केटिंग शुरू करने के लिए पैसों की जरूरत नहीं!
+          निरंतरता ही सफलता की कुंजी है —
+          रोज पोस्ट करें, ग्राहकों से जुड़ें,
+          30-60 दिनों में परिणाम आएंगे।
+        </span>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  © 2025 Aatmanirbhar Nari — Empowering Women Entrepreneurs 🇮🇳
+</div>
+
+<script>
+
+function setLang(lang, el) {
+  if (lang === 'hi') {
+    document.body.classList.add("hindi");
+  } else {
+    document.body.classList.remove("hindi");
+  }
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
+  el.classList.add("active");
+}
+
+function showTab(tab, el) {
+  document.querySelectorAll(".tab-content").forEach(c => {
+    c.classList.remove("active");
+  });
+  document.getElementById(tab).classList.add("active");
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
+  el.classList.add("active");
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Aatmanirbhar Nari</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #FBF8F3 0%, #F5EBE1 100%);
+      --primary: #B32A4E;
+      --primary-dark: #75172F;
+      --primary-light: #FCEFF2;
+      --accent: #E67E22;
+      --text-main: #2C2C2C;
+      --text-muted: #7F8C8D;
+      --card-shadow: 0 10px 30px rgba(179, 42, 78, 0.04), 0 1px 8px rgba(0,0,0,0.04);
+    }
+
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      letter-spacing: -0.2px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(179, 42, 78, 0.1);
+    }
+
+    .navbar .logo {
+      color: var(--primary);
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+
+    .navbar .home-btn {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid rgba(179, 42, 78, 0.2);
+      padding: 8px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .navbar .home-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* MAIN */
+    .main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .register-box {
+      background: white;
+      border-radius: 24px;
+      padding: 40px 35px;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+
+    /* TOP LOGO */
+    .register-logo {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .register-logo .icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .register-logo h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 5px;
+      letter-spacing: -0.5px;
+    }
+
+    .register-logo p {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* DIVIDER */
+    .divider {
+      height: 1.5px;
+      background: #F5EBE1;
+      margin: 20px 0;
+    }
+
+    /* BENEFITS */
+    .benefits {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+    }
+
+    .benefits h4 {
+      color: var(--primary-dark);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .benefits ul {
+      padding-left: 16px;
+      font-size: 13px;
+      color: var(--text-main);
+      line-height: 2;
+      font-weight: 500;
+    }
+
+    /* FORM */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 7px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 13px 15px;
+      border: 2px solid #EDE2D7;
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #FDFBFA;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(179, 42, 78, 0.05);
+    }
+
+    /* PASSWORD HINT */
+    .hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* REGISTER BUTTON */
+    .register-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 5px;
+      box-shadow: 0 4px 12px rgba(179, 42, 78, 0.2);
+    }
+
+    .register-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .register-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* LOGIN LINK */
+    .login-link {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .login-link a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* TERMS */
+    .terms {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 18px;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+      border-top: 1px solid rgba(179, 42, 78, 0.1);
+      background: rgba(255, 255, 255, 0.4);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <a href="index.html" class="logo">🌸 Aatmanirbhar Nari</a>
+  <a href="login.html" class="home-btn">🔐 Login</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <div class="register-box">
+
+    <!-- LOGO -->
+    <div class="register-logo">
+      <div class="icon">🌸</div>
+      <h2>Join Aatmanirbhar Nari</h2>
+      <p>Free me account banao aur apna business shuru karo</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- BENEFITS -->
+    <div class="benefits">
+      <h4>✨ Register karne ke fayde:</h4>
+      <ul>
+        <li>Free business profile banao</li>
+        <li>Local customers tak pahuncho</li>
+        <li>Marketing support pao</li>
+        <li>Business guidance milegi</li>
+      </ul>
+    </div>
+
+    <!-- NAME -->
+    <div class="form-group">
+      <label>👤 Full Name</label>
+      <input
+        id="name"
+        type="text"
+        placeholder="Apna poora naam likho"
+      />
+    </div>
+
+    <!-- EMAIL -->
+    <div class="form-group">
+      <label>📧 Email Address</label>
+      <input
+        id="email"
+        type="email"
+        placeholder="apna@email.com"
+      />
+    </div>
+
+    <!-- PASSWORD -->
+    <div class="form-group">
+      <label>🔒 Password</label>
+      <input
+        id="password"
+        type="password"
+        placeholder="••••••••"
+      />
+      <div class="hint">
+        💡 Kam se kam 6 characters rakho
+      </div>
+    </div>
+
+    <!-- REGISTER BUTTON -->
+    <button class="register-btn" onclick="register()">
+      🚀 Register Karo — Free!
+    </button>
+
+    <!-- LOGIN LINK -->
+    <div class="login-link">
+      Pehle se account hai?
+      <a href="login.html">Login karo yahan</a>
+    </div>
+
+    <!-- TERMS -->
+    <div class="terms">
+      Register karke tum hamare
+      Terms of Service aur Privacy Policy
+      se agree karte ho.
+    </div>
+
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Aatmanirbhar Nari — Empowering Women Entrepreneurs 🇮🇳
+</footer>
+
+<script src="js/auth.js"></script>
+
+</body>
+</html>

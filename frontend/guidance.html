@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Guidance - Aatmanirbhar Nari</title>
+  <style>
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #FDF6EC;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      background: #B32A4E;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(179, 42, 78, 0.1);
+    }
+
+     .navbar .logo {
+      color: #B32A4E;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .navbar .back-btn {
+      background: white;
+      color: #B32A4E;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    
+    .page-header {
+      background: linear-gradient(135deg, #75172F 0%, #B32A4E 100%);
+      padding: 50px 30px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 10px 30px rgba(179, 42, 78, 0.1);
+    }
+
+    .page-header h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .page-header p {
+      font-size: 15px;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+
+    /* LANGUAGE TOGGLE */
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255,255,255,0.2);
+      border-radius: 25px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      padding: 8px 20px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      background: transparent;
+      color: white;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: white;
+      color: #B32A4E;
+    }
+
+    .main {
+      max-width: 900px;
+      margin: 35px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      color: #888;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 15px;
+      margin-top: 35px;
+    }
+
+    .tab-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      border: 2px solid #eee;
+      border-radius: 25px;
+      background: white;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      color: #666;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: #B32A4E;
+      color: white;
+      border-color: #B32A4E;
+    }
+
+    .guidance-card {
+      background: white;
+      border-radius: 16px;
+      padding: 25px 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+      border-left: 5px solid #B32A4E;
+    }
+
+    .guidance-card h3 {
+      font-size: 1.1rem;
+      color: #1C1C1C;
+      margin-bottom: 12px;
+    }
+
+    .guidance-card p {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    .guidance-card ul {
+      padding-left: 20px;
+      font-size: 14px;
+      color: #555;
+      line-height: 2;
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .price-table th {
+      background: #B32A4E;
+      color: white;
+      padding: 10px 15px;
+      text-align: left;
+    }
+
+    .price-table td {
+      padding: 10px 15px;
+      border-bottom: 1px solid #f0f0f0;
+      color: #444;
+    }
+
+    .price-table tr:nth-child(even) td {
+      background: #f9f9f9;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .step-card {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 20px 15px;
+      text-align: center;
+    }
+
+    .step-card .step-num {
+      background: #B32A4E;
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin: 0 auto 12px;
+      font-size: 15px;
+    }
+
+    .step-card h4 {
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #1C1C1C;
+    }
+
+    .step-card p {
+      font-size: 12px;
+      color: #888;
+      line-height: 1.5;
+    }
+
+    .info-box {
+      background: #fff2f4;
+      border-left: 4px solid #B32A4E;
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin-top: 15px;
+      font-size: 13px;
+      color: #666;
+      line-height: 1.8;
+    }
+
+    .info-box h4 {
+      color: #B32A4E;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .category-content {
+      display: none;
+    }
+
+    .category-content.active {
+      display: block;
+    }
+
+    /* LANGUAGE CONTENT */
+    .lang-hi { display: none; }
+    .lang-en { display: block; }
+
+    body.hindi .lang-hi { display: block; }
+    body.hindi .lang-en { display: none; }
+
+    .footer {
+      text-align: center;
+      padding: 25px;
+      color: #bbb;
+      font-size: 12px;
+      margin-top: 20px;
+      border-top: 1px solid #eee;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">🌸 Aatmanirbhar Nari</div>
+  <button class="back-btn"
+    onclick="window.location.href='dashboard.html'">
+    ← Dashboard
+  </button>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <h1>📚 Business Guidance</h1>
+
+  <p class="lang-en">
+    Step-by-step guidance, pricing tips and
+    licensing information for your business
+  </p>
+  <p class="lang-hi">
+    Apne business ke liye step-by-step guidance,
+    pricing tips aur licensing ki jaankari yahan milegi
+  </p>
+
+  <!-- LANGUAGE TOGGLE -->
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en', this)">
+      🇬🇧 English
+    </button>
+    <button class="lang-btn" onclick="setLang('hi', this)">
+      🇮🇳 हिंदी
+    </button>
+  </div>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- CATEGORY TABS -->
+  <div class="section-title">
+    <span class="lang-en">Select Category</span>
+    <span class="lang-hi">Category Chuniye</span>
+  </div>
+
+  <div class="tab-row">
+    <button class="tab-btn active"
+      onclick="showCategory('tiffin', this)">
+      🍱 Tiffin Service
+    </button>
+    <button class="tab-btn"
+      onclick="showCategory('tailoring', this)">
+      ✂️ Tailoring
+    </button>
+    <button class="tab-btn"
+      onclick="showCategory('beauty', this)">
+      💄 Beauty Services
+    </button>
+    <button class="tab-btn"
+      onclick="showCategory('handicrafts', this)">
+      🎨 Handicrafts
+    </button>
+  </div>
+
+  <!-- =================== -->
+  <!-- TIFFIN -->
+  <!-- =================== -->
+  <div id="tiffin" class="category-content active">
+
+    <!-- SETUP STEPS -->
+    <div class="guidance-card">
+
+      <h3 class="lang-en">🚀 How to Start Tiffin Service?</h3>
+      <h3 class="lang-hi">🚀 Tiffin Service Kaise Shuru Kare?</h3>
+
+      <div class="steps-grid">
+
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4 class="lang-en">Kitchen Setup</h4>
+          <h4 class="lang-hi">रसोई तैयार करें</h4>
+          <p class="lang-en">Prepare a clean and hygienic kitchen</p>
+          <p class="lang-hi">साफ और स्वच्छ रसोई तैयार करें</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4 class="lang-en">Plan Menu</h4>
+          <h4 class="lang-hi">मेन्यू बनाएं</h4>
+          <p class="lang-en">Make weekly menu — dal, sabzi, roti, rice</p>
+          <p class="lang-hi">साप्ताहिक मेन्यू बनाएं — दाल, सब्जी, रोटी, चावल</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4 class="lang-en">Buy Tiffin Boxes</h4>
+          <h4 class="lang-hi">टिफिन बॉक्स खरीदें</h4>
+          <p class="lang-en">Buy good quality leak-proof tiffin boxes</p>
+          <p class="lang-hi">अच्छी क्वालिटी के लीक-प्रूफ टिफिन बॉक्स लें</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4 class="lang-en">Find Customers</h4>
+          <h4 class="lang-hi">ग्राहक ढूंढें</h4>
+          <p class="lang-en">Target office workers, students, bachelors</p>
+          <p class="lang-hi">ऑफिस कर्मचारी, छात्र, अकेले रहने वाले टारगेट करें</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PRICING -->
+    <div class="guidance-card">
+      <h3 class="lang-en">💰 Pricing Guide</h3>
+      <h3 class="lang-hi">💰 मूल्य निर्धारण गाइड</h3>
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>
+              <span class="lang-en">Service</span>
+              <span class="lang-hi">सेवा</span>
+            </th>
+            <th>
+              <span class="lang-en">Price</span>
+              <span class="lang-hi">कीमत</span>
+            </th>
+            <th>
+              <span class="lang-en">Target</span>
+              <span class="lang-hi">लक्ष्य</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="lang-en">Basic Tiffin (Dal+Roti+Rice)</span>
+              <span class="lang-hi">बेसिक टिफिन (दाल+रोटी+चावल)</span>
+            </td>
+            <td>₹60 - ₹80</td>
+            <td>
+              <span class="lang-en">Students</span>
+              <span class="lang-hi">छात्र</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Full Meal (4 items)</span>
+              <span class="lang-hi">पूरा खाना (4 चीजें)</span>
+            </td>
+            <td>₹100 - ₹150</td>
+            <td>
+              <span class="lang-en">Office Workers</span>
+              <span class="lang-hi">ऑफिस कर्मचारी</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Monthly Package</span>
+              <span class="lang-hi">मासिक पैकेज</span>
+            </td>
+            <td>₹2,500 - ₹4,000</td>
+            <td>
+              <span class="lang-en">Bachelors</span>
+              <span class="lang-hi">अकेले रहने वाले</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Special Diet (low oil)</span>
+              <span class="lang-hi">स्पेशल डाइट (कम तेल)</span>
+            </td>
+            <td>₹120 - ₹180</td>
+            <td>
+              <span class="lang-en">Health Conscious</span>
+              <span class="lang-hi">स्वास्थ्य सचेत</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- LICENSING -->
+    <div class="guidance-card">
+      <h3 class="lang-en">📋 Licensing Basics</h3>
+      <h3 class="lang-hi">📋 लाइसेंस की जानकारी</h3>
+
+      <ul class="lang-en">
+        <li>FSSAI Registration is mandatory (Food Safety)</li>
+        <li>Basic registration: ₹100/year (turnover &lt; 12 lakh)</li>
+        <li>Get trade license from local municipality</li>
+        <li>GST optional under 20 lakh turnover</li>
+      </ul>
+
+      <ul class="lang-hi">
+        <li>FSSAI पंजीकरण जरूरी है (खाद्य सुरक्षा)</li>
+        <li>बेसिक रजिस्ट्रेशन: ₹100/साल (12 लाख से कम टर्नओवर)</li>
+        <li>स्थानीय नगरपालिका से ट्रेड लाइसेंस लें</li>
+        <li>20 लाख से कम टर्नओवर पर GST जरूरी नहीं</li>
+      </ul>
+
+      <div class="info-box">
+        <h4 class="lang-en">💡 Where to Apply?</h4>
+        <h4 class="lang-hi">💡 कहाँ आवेदन करें?</h4>
+        <span class="lang-en">
+          For FSSAI: Apply online at <b>foscos.fssai.gov.in</b>.
+          Process is simple and takes 30 days.
+        </span>
+        <span class="lang-hi">
+          FSSAI के लिए: <b>foscos.fssai.gov.in</b> पर ऑनलाइन आवेदन करें।
+          प्रक्रिया सरल है और 30 दिनों में पूरी होती है।
+        </span>
+      </div>
+    </div>
+
+    <!-- COST -->
+    <div class="guidance-card">
+      <h3 class="lang-en">🧮 Starting Cost Estimation</h3>
+      <h3 class="lang-hi">🧮 शुरुआती लागत का अनुमान</h3>
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>
+              <span class="lang-en">Item</span>
+              <span class="lang-hi">वस्तु</span>
+            </th>
+            <th>
+              <span class="lang-en">Cost</span>
+              <span class="lang-hi">लागत</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="lang-en">Tiffin boxes (20 pcs)</span>
+              <span class="lang-hi">टिफिन बॉक्स (20 पीस)</span>
+            </td>
+            <td>₹1,000 - ₹2,000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Cooking equipment</span>
+              <span class="lang-hi">खाना पकाने के उपकरण</span>
+            </td>
+            <td>₹2,000 - ₹5,000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Monthly ingredients</span>
+              <span class="lang-hi">मासिक सामग्री</span>
+            </td>
+            <td>₹5,000 - ₹8,000</td>
+          </tr>
+          <tr>
+            <td>FSSAI Registration</td>
+            <td>₹100 - ₹500</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Delivery bags</span>
+              <span class="lang-hi">डिलीवरी बैग</span>
+            </td>
+            <td>₹500 - ₹1,000</td>
+          </tr>
+          <tr>
+            <td>
+              <b class="lang-en">Total Starting Cost</b>
+              <b class="lang-hi">कुल शुरुआती लागत</b>
+            </td>
+            <td><b>₹8,600 - ₹16,500</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- =================== -->
+  <!-- TAILORING -->
+  <!-- =================== -->
+  <div id="tailoring" class="category-content">
+
+    <div class="guidance-card">
+      <h3 class="lang-en">✂️ How to Start Tailoring Business?</h3>
+      <h3 class="lang-hi">✂️ सिलाई व्यवसाय कैसे शुरू करें?</h3>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4 class="lang-en">Sewing Machine</h4>
+          <h4 class="lang-hi">सिलाई मशीन</h4>
+          <p class="lang-en">Buy a good quality sewing machine</p>
+          <p class="lang-hi">अच्छी क्वालिटी की सिलाई मशीन खरीदें</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4 class="lang-en">Improve Skills</h4>
+          <h4 class="lang-hi">कौशल सुधारें</h4>
+          <p class="lang-en">Learn cutting from YouTube or local classes</p>
+          <p class="lang-hi">YouTube या स्थानीय कक्षाओं से कटिंग सीखें</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4 class="lang-en">Build Portfolio</h4>
+          <h4 class="lang-hi">पोर्टफोलियो बनाएं</h4>
+          <p class="lang-en">Take photos of your work and share</p>
+          <p class="lang-hi">अपने काम की तस्वीरें लें और शेयर करें</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4 class="lang-en">Word of Mouth</h4>
+          <h4 class="lang-hi">मुंह की बात</h4>
+          <p class="lang-en">Start free/discount for reviews</p>
+          <p class="lang-hi">समीक्षाओं के लिए पहले मुफ्त/छूट पर करें</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="guidance-card">
+      <h3 class="lang-en">💰 Pricing Guide</h3>
+      <h3 class="lang-hi">💰 मूल्य निर्धारण गाइड</h3>
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>
+              <span class="lang-en">Service</span>
+              <span class="lang-hi">सेवा</span>
+            </th>
+            <th>
+              <span class="lang-en">Price</span>
+              <span class="lang-hi">कीमत</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="lang-en">Simple Blouse</span>
+              <span class="lang-hi">सादा ब्लाउज</span>
+            </td>
+            <td>₹150 - ₹300</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Salwar Kameez (full set)</span>
+              <span class="lang-hi">सलवार कमीज (पूरा सेट)</span>
+            </td>
+            <td>₹400 - ₹700</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Designer Saree Blouse</span>
+              <span class="lang-hi">डिजाइनर साड़ी ब्लाउज</span>
+            </td>
+            <td>₹500 - ₹1,500</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Alteration / Repair</span>
+              <span class="lang-hi">बदलाव / मरम्मत</span>
+            </td>
+            <td>₹50 - ₹200</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Lehenga Stitching</span>
+              <span class="lang-hi">लहंगा सिलाई</span>
+            </td>
+            <td>₹1,500 - ₹5,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="guidance-card">
+      <h3 class="lang-en">📋 Licensing Basics</h3>
+      <h3 class="lang-hi">📋 लाइसेंस की जानकारी</h3>
+      <ul class="lang-en">
+        <li>No license required for small scale home business</li>
+        <li>Get municipal trade license if you open a shop</li>
+        <li>Udyam Registration for MSME benefits (free online)</li>
+        <li>GST required only above 20 lakh turnover</li>
+      </ul>
+      <ul class="lang-hi">
+        <li>छोटे पैमाने के घरेलू व्यवसाय के लिए कोई लाइसेंस जरूरी नहीं</li>
+        <li>दुकान खोलने पर नगरपालिका ट्रेड लाइसेंस लें</li>
+        <li>MSME लाभ के लिए उद्यम पंजीकरण करें (मुफ्त ऑनलाइन)</li>
+        <li>20 लाख से ऊपर टर्नओवर पर ही GST जरूरी</li>
+      </ul>
+    </div>
+
+    <div class="guidance-card">
+      <h3 class="lang-en">🧮 Starting Cost Estimation</h3>
+      <h3 class="lang-hi">🧮 शुरुआती लागत का अनुमान</h3>
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>
+              <span class="lang-en">Item</span>
+              <span class="lang-hi">वस्तु</span>
+            </th>
+            <th>
+              <span class="lang-en">Cost</span>
+              <span class="lang-hi">लागत</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="lang-en">Sewing Machine</span>
+              <span class="lang-hi">सिलाई मशीन</span>
+            </td>
+            <td>₹5,000 - ₹15,000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Thread, needles, tools</span>
+              <span class="lang-hi">धागा, सुई, औजार</span>
+            </td>
+            <td>₹1,000 - ₹2,000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Scissors, tape</span>
+              <span class="lang-hi">कैंची, नापने का फीता</span>
+            </td>
+            <td>₹500 - ₹1,000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Fabric samples</span>
+              <span class="lang-hi">कपड़े के नमूने</span>
+            </td>
+            <td>₹2,000 - ₹3,000</td>
+          </tr>
+          <tr>
+            <td>
+              <b class="lang-en">Total Starting Cost</b>
+              <b class="lang-hi">कुल शुरुआती लागत</b>
+            </td>
+            <td><b>₹8,500 - ₹21,000</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- =================== -->
+  <!-- BEAUTY -->
+  <!-- =================== -->
+  <div id="beauty" class="category-content">
+
+    <div class="guidance-card">
+      <h3 class="lang-en">💄 How to Start Beauty Services?</h3>
+      <h3 class="lang-hi">💄 ब्यूटी सेवाएं कैसे शुरू करें?</h3>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4 class="lang-en">Get Training</h4>
+          <h4 class="lang-hi">प्रशिक्षण लें</h4>
+          <p class="lang-en">Take beauty parlour course — 1-3 months</p>
+          <p class="lang-hi">ब्यूटी पार्लर कोर्स करें — 1-3 महीने</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4 class="lang-en">Buy Kit</h4>
+          <h4 class="lang-hi">किट खरीदें</h4>
+          <p class="lang-en">Get basic makeup, waxing, threading kit</p>
+          <p class="lang-hi">बेसिक मेकअप, वैक्सिंग, थ्रेडिंग किट लें</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4 class="lang-en">Home Service</h4>
+          <h4 class="lang-hi">घर पर सेवा</h4>
+          <p class="lang-en">Start at home — low cost</p>
+          <p class="lang-hi">पहले घर से शुरू करें — कम लागत</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4 class="lang-en">Social Media</h4>
+          <h4 class="lang-hi">सोशल मीडिया</h4>
+          <p class="lang-en">Post before/after photos on Instagram</p>
+          <p class="lang-hi">Instagram पर पहले/बाद की तस्वीरें डालें</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="guidance-card">
+      <h3 class="lang-en">💰 Pricing Guide</h3>
+      <h3 class="lang-hi">💰 मूल्य निर्धारण गाइड</h3>
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>
+              <span class="lang-en">Service</span>
+              <span class="lang-hi">सेवा</span>
+            </th>
+            <th>
+              <span class="lang-en">Price</span>
+              <span class="lang-hi">कीमत</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="lang-en">Threading (eyebrow)</span>
+              <span class="lang-hi">धागा (भौंह)</span>
+            </td>
+            <td>₹20 - ₹50</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Waxing (full legs)</span>
+              <span class="lang-hi">वैक्सिंग (पूरे पैर)</span>
+            </td>
+            <td>₹200 - ₹400</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Basic Facial</span>
+              <span class="lang-hi">बेसिक फेशियल</span>
+            </td>
+            <td>₹300 - ₹700</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Bridal Makeup</span>
+              <span class="lang-hi">दुल्हन मेकअप</span>
+            </td>
+            <td>₹3,000 - ₹15,000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Hair Color</span>
+              <span class="lang-hi">बाल रंगना</span>
+            </td>
+            <td>₹500 - ₹2,000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Mehndi (full hands)</span>
+              <span class="lang-hi">मेहंदी (दोनों हाथ)</span>
+            </td>
+            <td>₹300 - ₹1,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="guidance-card">
+      <h3 class="lang-en">📋 Licensing Basics</h3>
+      <h3 class="lang-hi">📋 लाइसेंस की जानकारी</h3>
+      <ul class="lang-en">
+        <li>No license needed for home beauty service</li>
+        <li>Get municipal license if opening a parlour</li>
+        <li>Hygiene certificate is helpful</li>
+        <li>Udyam Registration for MSME loans</li>
+      </ul>
+      <ul class="lang-hi">
+        <li>घरेलू ब्यूटी सेवा के लिए कोई लाइसेंस जरूरी नहीं</li>
+        <li>पार्लर खोलने पर नगरपालिका लाइसेंस लें</li>
+        <li>स्वच्छता प्रमाणपत्र सहायक होता है</li>
+        <li>MSME ऋण के लिए उद्यम पंजीकरण करें</li>
+      </ul>
+    </div>
+
+    <div class="guidance-card">
+      <h3 class="lang-en">🧮 Starting Cost Estimation</h3>
+      <h3 class="lang-hi">🧮 शुरुआती लागत का अनुमान</h3>
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>
+              <span class="lang-en">Item</span>
+              <span class="lang-hi">वस्तु</span>
+            </th>
+            <th>
+              <span class="lang-en">Cost</span>
+              <span class="lang-hi">लागत</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="lang-en">Basic Beauty Kit</span>
+              <span class="lang-hi">बेसिक ब्यूटी किट</span>
+            </td>
+            <td>₹3,000 - ₹8,000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Waxing supplies</span>
+              <span class="lang-hi">वैक्सिंग सामग्री</span>
+            </td>
+            <td>₹1,000 - ₹2,000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Facial products</span>
+              <span class="lang-hi">फेशियल उत्पाद</span>
+            </td>
+            <td>₹2,000 - ₹5,000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Training course</span>
+              <span class="lang-hi">प्रशिक्षण कोर्स</span>
+            </td>
+            <td>₹5,000 - ₹15,000</td>
+          </tr>
+          <tr>
+            <td>
+              <b class="lang-en">Total Starting Cost</b>
+              <b class="lang-hi">कुल शुरुआती लागत</b>
+            </td>
+            <td><b>₹11,000 - ₹30,000</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- =================== -->
+  <!-- HANDICRAFTS -->
+  <!-- =================== -->
+  <div id="handicrafts" class="category-content">
+
+    <div class="guidance-card">
+      <h3 class="lang-en">🎨 How to Start Handicrafts Business?</h3>
+      <h3 class="lang-hi">🎨 हस्तशिल्प व्यवसाय कैसे शुरू करें?</h3>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4 class="lang-en">Choose Skill</h4>
+          <h4 class="lang-hi">कौशल चुनें</h4>
+          <p class="lang-en">Knitting, painting, pottery, jewellery</p>
+          <p class="lang-hi">बुनाई, चित्रकारी, मिट्टी के बर्तन, आभूषण</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4 class="lang-en">Make Samples</h4>
+          <h4 class="lang-hi">नमूने बनाएं</h4>
+          <p class="lang-en">Make 5-10 sample products for photos</p>
+          <p class="lang-hi">तस्वीरों के लिए 5-10 नमूने बनाएं</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4 class="lang-en">Sell Online</h4>
+          <h4 class="lang-hi">ऑनलाइन बेचें</h4>
+          <p class="lang-en">List on Etsy, Amazon Handmade, Instagram</p>
+          <p class="lang-hi">Etsy, Amazon Handmade, Instagram पर लिस्ट करें</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4 class="lang-en">Local Markets</h4>
+          <h4 class="lang-hi">स्थानीय बाजार</h4>
+          <p class="lang-en">Join exhibitions, fairs, school events</p>
+          <p class="lang-hi">प्रदर्शनियों, मेलों, स्कूल आयोजनों में भाग लें</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="guidance-card">
+      <h3 class="lang-en">💰 Pricing Guide</h3>
+      <h3 class="lang-hi">💰 मूल्य निर्धारण गाइड</h3>
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>
+              <span class="lang-en">Product</span>
+              <span class="lang-hi">उत्पाद</span>
+            </th>
+            <th>
+              <span class="lang-en">Price</span>
+              <span class="lang-hi">कीमत</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="lang-en">Handmade Jewellery</span>
+              <span class="lang-hi">हस्तनिर्मित आभूषण</span>
+            </td>
+            <td>₹100 - ₹2,000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Hand-painted Pots</span>
+              <span class="lang-hi">हाथ से पेंट किए बर्तन</span>
+            </td>
+            <td>₹200 - ₹1,500</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Knitted Items</span>
+              <span class="lang-hi">बुनी हुई वस्तुएं</span>
+            </td>
+            <td>₹300 - ₹2,000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Embroidery Work</span>
+              <span class="lang-hi">कढ़ाई का काम</span>
+            </td>
+            <td>₹500 - ₹5,000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Custom Gift Items</span>
+              <span class="lang-hi">कस्टम गिफ्ट आइटम</span>
+            </td>
+            <td>₹200 - ₹3,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="guidance-card">
+      <h3 class="lang-en">📋 Licensing Basics</h3>
+      <h3 class="lang-hi">📋 लाइसेंस की जानकारी</h3>
+      <ul class="lang-en">
+        <li>No license needed to sell from home</li>
+        <li>Udyam Registration — free online</li>
+        <li>Handloom mark or GI tag increases value</li>
+        <li>IEC code needed for exports</li>
+      </ul>
+      <ul class="lang-hi">
+        <li>घर से बेचने के लिए कोई लाइसेंस जरूरी नहीं</li>
+        <li>उद्यम पंजीकरण — ऑनलाइन मुफ्त</li>
+        <li>हैंडलूम मार्क या GI टैग से मूल्य बढ़ता है</li>
+        <li>निर्यात के लिए IEC कोड जरूरी है</li>
+      </ul>
+    </div>
+
+    <div class="guidance-card">
+      <h3 class="lang-en">🧮 Starting Cost Estimation</h3>
+      <h3 class="lang-hi">🧮 शुरुआती लागत का अनुमान</h3>
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>
+              <span class="lang-en">Item</span>
+              <span class="lang-hi">वस्तु</span>
+            </th>
+            <th>
+              <span class="lang-en">Cost</span>
+              <span class="lang-hi">लागत</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="lang-en">Raw materials</span>
+              <span class="lang-hi">कच्चा माल</span>
+            </td>
+            <td>₹2,000 - ₹5,000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Tools & equipment</span>
+              <span class="lang-hi">औजार और उपकरण</span>
+            </td>
+            <td>₹1,000 - ₹3,000</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Packaging material</span>
+              <span class="lang-hi">पैकेजिंग सामग्री</span>
+            </td>
+            <td>₹500 - ₹1,500</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Photography setup</span>
+              <span class="lang-hi">फोटोग्राफी सेटअप</span>
+            </td>
+            <td>₹500 - ₹2,000</td>
+          </tr>
+          <tr>
+            <td>
+              <b class="lang-en">Total Starting Cost</b>
+              <b class="lang-hi">कुल शुरुआती लागत</b>
+            </td>
+            <td><b>₹4,000 - ₹11,500</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  © 2025 Aatmanirbhar Nari — Empowering Women Entrepreneurs 🇮🇳
+</div>
+
+<script>
+// LANGUAGE TOGGLE
+function setLang(lang, el) {
+  if (lang === 'hi') {
+    document.body.classList.add("hindi");
+  } else {
+    document.body.classList.remove("hindi");
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  el.classList.add("active");
+}
+
+// CATEGORY TOGGLE
+function showCategory(cat, el) {
+  document.querySelectorAll(".category-content").forEach(item => {
+    item.classList.remove("active");
+  });
+  document.getElementById(cat).classList.add("active");
+
+  document.querySelectorAll(".tab-row .tab-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
+  el.classList.add("active");
+}
+</script>
+
+</body>
+</html>

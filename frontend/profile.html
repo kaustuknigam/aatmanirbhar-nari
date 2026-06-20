@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - Aatmanirbhar Nari</title>
+  <style>
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #FDF6EC;
+      min-height: 100vh;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(179, 42, 78, 0.1);
+    }
+
+    .navbar .logo {
+      color:  #B32A4E;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .navbar .back-btn {
+      background: white;
+      color:  #B32A4E;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .navbar .back-btn:hover {
+      background: #f0f0f0;
+    }
+
+    /* PROFILE HEADER */
+    .profile-header {
+      background: linear-gradient(135deg, #75172F 0%, #B32A4E 100%);
+      padding: 50px 30px;
+      text-align: center;
+      color: white;
+    }
+
+    /* AVATAR WITH PHOTO UPLOAD SUITE */
+    .avatar {
+      width: 90px;
+      height: 90px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer; /* Clickable look dene ke liye */
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none; /* By default text/emoji dikhega, jab photo hogi tab ye dikhega */
+    }
+
+    /* Hover karne par camera icon overlay dikhane ke liye CSS */
+    .avatar-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      border-radius: 50%;
+    }
+
+    .avatar:hover .avatar-overlay {
+      opacity: 1;
+    }
+
+    .profile-header h2 {
+      font-size: 1.6rem;
+      margin-bottom: 5px;
+    }
+
+    .profile-header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .badge {
+      display: inline-block;
+      background: white;
+      color: #E8650A;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    /* MAIN */
+    .main {
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /* INFO CARD */
+    .info-card {
+      background: white;
+      border-radius: 16px;
+      padding: 25px 30px;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #f5f5f5;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-icon {
+      font-size: 1.3rem;
+      width: 40px;
+      text-align: center;
+      margin-right: 15px;
+    }
+
+    .info-label {
+      font-size: 12px;
+      color: #999;
+      margin-bottom: 2px;
+    }
+
+    .info-value {
+      font-size: 15px;
+      color: #1C1C1C;
+      font-weight: 500;
+    }
+
+    /* ACTION BUTTONS */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .action-btn {
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+      transition: all 0.2s;
+    }
+
+    .btn-orange {
+      background: #E8650A;
+      color: white;
+    }
+
+    .btn-orange:hover {
+      background: #c9540a;
+    }
+
+    .btn-green {
+      background: #2D6A4F;
+      color: white;
+    }
+
+    .btn-green:hover {
+      background: #245a42;
+    }
+
+    .btn-outline {
+      background: white;
+      color: #E8650A;
+      border: 2px solid #E8650A;
+    }
+
+    .btn-outline:hover {
+      background: #fff5f0;
+    }
+
+    .btn-red {
+      background: #c0392b;
+      color: white;
+    }
+
+    .btn-red:hover {
+      background: #a93226;
+    }
+
+    /* STATUS CARD */
+    .status-card {
+      background: #f0faf5;
+      border-left: 4px solid #2D6A4F;
+      border-radius: 12px;
+      padding: 15px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-card .status-icon {
+      font-size: 1.8rem;
+    }
+
+    .status-card h4 {
+      color: #2D6A4F;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    .status-card p {
+      font-size: 12px;
+      color: #666;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 25px;
+      color: #bbb;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">🌸 Aatmanirbhar Nari</div>
+  <button class="back-btn"
+    onclick="window.location.href='dashboard.html'">
+    ← Dashboard
+  </button>
+</div>
+
+<!-- PROFILE HEADER -->
+<div class="profile-header">
+  <!-- Avatar click karne par input click trigger hoga -->
+  <div class="avatar" onclick="document.getElementById('profilePicInput').click()">
+    <span id="avatarText">👩</span>
+    <img id="avatarImg" src="" alt="Profile Photo">
+    <div class="avatar-overlay">📷</div>
+  </div>
+  
+  <!-- Hidden File Input for Image Upload -->
+  <input type="file" id="profilePicInput" accept="image/*" style="display: none;" onchange="uploadProfilePic(event)">
+
+  <h2 id="profileName">Loading...</h2>
+  <p id="profileEmail">Loading...</p>
+  <span class="badge">✅ Verified Member</span>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- STATUS -->
+  <div class="status-card">
+    <div class="status-icon">🌟</div>
+    <div>
+      <h4>Account Active</h4>
+      <p>Tumhara account fully active hai. Business create karo!</p>
+    </div>
+  </div>
+
+  <!-- INFO CARD -->
+  <div class="info-card">
+    <div class="card-title">Profile Information</div>
+
+    <div class="info-row">
+      <div class="info-icon">👤</div>
+      <div>
+        <div class="info-label">Full Name</div>
+        <div class="info-value" id="infoName">Loading...</div>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-icon">📧</div>
+      <div>
+        <div class="info-label">Email Address</div>
+        <div class="info-value" id="infoEmail">Loading...</div>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-icon">🔐</div>
+      <div>
+        <div class="info-label">Account Status</div>
+        <div class="info-value">✅ Active</div>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-icon">🌸</div>
+      <div>
+        <div class="info-label">Platform</div>
+        <div class="info-value">Aatmanirbhar Nari</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="action-grid">
+
+    <a href="create-business.html" class="action-btn btn-orange">
+      ➕ Create Business
+    </a>
+
+    <a href="business-list.html" class="action-btn btn-green">
+      🔍 Browse
+    </a>
+
+    <a href="dashboard.html" class="action-btn btn-outline">
+      🏠 Dashboard
+    </a>
+
+    <button onclick="logout()" class="action-btn btn-red">
+      🚪 Logout
+    </button>
+
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  © 2025 Aatmanirbhar Nari — Empowering Women Entrepreneurs 🇮🇳
+</div>
+
+<script>
+
+async function loadProfile() {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  try {
+    const res = await fetch(
+      "http://localhost:5000/api/user/profile",
+      {
+        headers: {
+          Authorization: "Bearer " + token
+        }
+      }
+    );
+
+    const data = await res.json();
+
+    // HEADER DATA
+    document.getElementById("profileName").innerText = data.name;
+    document.getElementById("profileEmail").innerText = data.email;
+
+    // INFO ROWS DATA
+    document.getElementById("infoName").innerText = data.name;
+    document.getElementById("infoEmail").innerText = data.email;
+
+    // AGAR BACKEND SE PROFILE PHOTO AA RAHI HAI TOH PREVIEW DIKHAO
+    // (Note: data.profilePic ko apne backend key ke hisaab se change kar lena agar zaroorat ho)
+    if (data.profilePic) {
+      const imgTag = document.getElementById("avatarImg");
+      const textTag = document.getElementById("avatarText");
+      
+      imgTag.src = data.profilePic; // Agar server se full URL nahi aata toh: "http://localhost:5000" + data.profilePic
+      imgTag.style.display = "block";
+      textTag.style.display = "none";
+    }
+
+  } catch (err) {
+    console.log(err);
+    alert("Profile load nahi ho saka");
+  }
+}
+
+// PROFILE PHOTO UPLOAD AUR LOCAL PREVIEW LOGIC
+async function uploadProfilePic(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const token = localStorage.getItem("token");
+  
+  // 1. Instantly local browser me preview dikhane ke liye
+  const imgTag = document.getElementById("avatarImg");
+  const textTag = document.getElementById("avatarText");
+  
+  imgTag.src = URL.createObjectURL(file);
+  imgTag.style.display = "block";
+  textTag.style.display = "none";
+
+  // 2. Backend Server pe send karne ke liye (FormData banakar)
+  const formData = new FormData();
+  formData.append("profilePic", file); // 'profilePic' field name aapke backend controller ke hisaab se hona chahiye
+
+  try {
+    const res = await fetch("http://localhost:5000/api/user/upload-avatar", {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + token
+        // Note: Multipart/form-data fetch me header me Content-Type likhne ki zaroorat nahi hoti, browser khud manage kar leta hai
+      },
+      body: formData
+    });
+
+    const data = await res.json();
+    if (res.ok) {
+      alert("Profile photo successfully update ho gayi!");
+    } else {
+      alert(data.message || "Upload fail ho gaya");
+    }
+  } catch (err) {
+    console.error("Upload error:", err);
+    alert("Server error: Photo upload nahi ho saki");
+  }
+}
+
+function logout() {
+  localStorage.removeItem("token");
+  localStorage.removeItem("user");
+  window.location.href = "login.html";
+}
+
+loadProfile();
+
+</script>
+
+</body>
+</html>

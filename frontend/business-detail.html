@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Detail - Aatmanirbhar Nari</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #FDF6EC; min-height: 100vh; }
+       .navbar {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(179, 42, 78, 0.1);
+    }
+
+    .navbar .logo {
+      color: #B32A4E;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .lang-toggle {
+      display: flex;
+      background: #F0E6DD;
+      border-radius: 30px;
+      padding: 4px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      background: transparent;
+      color:#B32A4E;
+    }
+
+    .lang-btn.active {
+      background: #B32A4E;
+      color: white;
+      box-shadow: 0 4px 10px rgba(179, 42, 78, 0.2);
+    }
+
+    .back-btn {
+      background: transparent;
+      color: #B32A4E;
+      border: 1.5px solid rgba(179, 42, 78, 0.2);
+      padding: 8px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .navbar-right { display: flex; align-items: center; gap: 12px; }
+    .business-hero { background: linear-gradient(135deg, #75172F 0%, #B32A4E 100%); padding: 40px 30px; text-align: center; color: white; }
+    .business-hero .category-badge { background: rgba(255,255,255,0.2); padding: 6px 18px; border-radius: 20px; font-size: 13px; margin-bottom: 15px; display: inline-block; }
+    .business-hero h1 { font-size: 2rem; margin-bottom: 8px; }
+    .business-hero p { font-size: 14px; opacity: 0.9; }
+    .main { max-width: 750px; margin: 30px auto; padding: 0 20px; }
+    .info-card { background: white; border-radius: 16px; padding: 25px 30px; margin-bottom: 20px; box-shadow: 0 3px 12px rgba(0,0,0,0.07); }
+    .card-title { font-size: 13px; font-weight: bold; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid #f0f0f0; }
+    .info-row { display: flex; align-items: center; padding: 12px 0; border-bottom: 1px solid #f5f5f5; gap: 15px; }
+    .info-row:last-child { border-bottom: none; }
+    .info-icon { font-size: 1.4rem; width: 40px; text-align: center; flex-shrink: 0; }
+    .info-label { font-size: 12px; color: #aaa; margin-bottom: 2px; }
+    .info-value { font-size: 15px; color: #1C1C1C; font-weight: 500; }
+    .inquiry-card { background: white; border-radius: 16px; padding: 25px 30px; margin-bottom: 20px; box-shadow: 0 3px 12px rgba(0,0,0,0.07); border-top: 4px solid #B32A4E; }
+    .inquiry-card h3 { font-size: 1.1rem; margin-bottom: 15px; color: #1C1C1C; }
+    .inquiry-card textarea { width: 100%; padding: 12px 15px; border: 2px solid #eee; border-radius: 10px; font-size: 14px; resize: vertical; height: 120px; outline: none; transition: border-color 0.2s; font-family: Arial, sans-serif; }
+    .inquiry-card textarea:focus { border-color: #B32A4E; }
+    .send-btn { width: 100%; padding: 14px; background: #B32A4E; color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 12px; transition: background 0.2s; }
+    .send-btn:hover { background: #B32A4E; }
+    .desc-card { background: white; border-radius: 16px; padding: 25px 30px; margin-bottom: 20px; box-shadow: 0 3px 12px rgba(0,0,0,0.07); }
+    .desc-card p { font-size: 14px; color: #555; line-height: 1.8; }
+    .loading { text-align: center; padding: 60px; color: #aaa; font-size: 1.1rem; }
+    .footer { text-align: center; padding: 25px; color: #bbb; font-size: 12px; margin-top: 10px; }
+
+    /* REPORT / COMPLAINT CARD */
+    .report-card {
+      background: white;
+      border-radius: 16px;
+      padding: 25px 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+      border-top: 4px solid #B32A4E;
+    }
+    .report-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      color: #B32A4E;
+    }
+    .report-card .report-sub {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 15px;
+    }
+    .report-card select,
+    .report-card textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #eee;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: Arial, sans-serif;
+      margin-bottom: 12px;
+      background: white;
+      color: #1C1C1C;
+      display: block;
+    }
+    .report-card select:focus,
+    .report-card textarea:focus {
+      border-color: #B32A4E;
+    }
+    .report-card textarea {
+      height: 90px;
+      resize: vertical;
+    }
+    .report-btn {
+      width: 100%;
+      padding: 14px;
+      background: #B32A4E;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .report-btn:hover {
+      background: #B32A4E;
+    }
+  </style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="logo">🌸 Aatmanirbhar Nari</div>
+  <div class="navbar-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en', this)">🇬🇧 EN</button>
+      <button class="lang-btn" onclick="setLang('hi', this)">🇮🇳 हिंदी</button>
+    </div>
+    <button class="back-btn" onclick="window.location.href='business-list.html'">← <span id="backTxt">Dashboard</span></button>
+  </div>
+</div>
+
+<div id="loadingDiv" class="loading">⏳ Loading...</div>
+
+<div id="heroSection" style="display:none;">
+  <div class="business-hero">
+    <img id="businessPhoto" src="" alt="Business Photo" style="display: block; margin: 0 auto 20px auto; width:220px; height:220px; object-fit:cover; border-radius:16px; border:4px solid rgba(255,255,255,0.3); box-shadow:0 4px 15px rgba(0,0,0,0.2);">
+    <div class="category-badge" id="heroCat"></div>
+    <h1 id="heroName"></h1>
+    <p id="heroLocation"></p>
+  </div>
+</div>
+
+<div class="main" id="mainContent" style="display:none;">
+  <div class="info-card">
+    <div class="card-title" id="infoTitle">Business Information</div>
+    <div class="info-row">
+      <div class="info-icon">📂</div>
+      <div>
+        <div class="info-label" id="catLabel">Category</div>
+        <div class="info-value" id="infoCat"></div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-icon">📍</div>
+      <div>
+        <div class="info-label" id="locLabel">Location</div>
+        <div class="info-value" id="infoLoc"></div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-icon">💰</div>
+      <div>
+        <div class="info-label" id="priceLabel">Price Range</div>
+        <div class="info-value" id="infoPrice"></div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-icon">🕐</div>
+      <div>
+        <div class="info-label" id="availLabel">Availability</div>
+        <div class="info-value" id="infoAvail"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="desc-card" id="descCard" style="display:none;">
+    <div class="card-title" id="descTitle">About This Business</div>
+    <p id="infoDesc"></p>
+  </div>
+
+<div class="inquiry-card">
+  <h3 id="inquiryTitle">📩 Send Inquiry</h3>
+  <p style="font-size:13px;color:#888;margin-bottom:12px;" id="inquirySubtitle">Write your message to the business owner</p>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+
+    <div>
+      <label style="font-size:12px;font-weight:bold;color:#555;display:block;margin-bottom:5px;" id="nameLabel">
+        Your Name *
+      </label>
+      <input id="customerName" type="text"
+        placeholder="e.g. Priya Sharma"
+        style="width:100%; padding:11px 13px; border:2px solid #eee; border-radius:10px; font-size:14px; outline:none;">
+    </div>
+
+    <div>
+      <label style="font-size:12px;font-weight:bold;color:#555;display:block;margin-bottom:5px;" id="phoneLabel">
+        Phone Number *
+      </label>
+      <input id="customerPhone" type="tel"
+        placeholder="e.g. 9876543210"
+        style="width:100%; padding:11px 13px; border:2px solid #eee; border-radius:10px; font-size:14px; outline:none;">
+    </div>
+
+  </div>
+
+  <div style="margin-bottom:12px;">
+    <label style="font-size:12px;font-weight:bold;color:#555;display:block;margin-bottom:5px;" id="timeLabel">
+      Preferred Contact Time
+    </label>
+    <select id="preferredTime"
+      style="width:100%; padding:11px 13px; border:2px solid #eee; border-radius:10px; font-size:14px; outline:none; background:white;">
+      <option value="">-- Select Time --</option>
+      <option value="Morning (9am-12pm)">Morning (9am-12pm)</option>
+      <option value="Afternoon (12pm-4pm)">Afternoon (12pm-4pm)</option>
+      <option value="Evening (4pm-8pm)">Evening (4pm-8pm)</option>
+      <option value="Anytime">Anytime</option>
+    </select>
+  </div>
+
+  <label style="font-size:12px;font-weight:bold;color:#555;display:block;margin-bottom:5px;" id="msgLabel">
+    Your Message *
+  </label>
+  <textarea id="message" placeholder="Type your message here..."></textarea>
+
+  <button class="send-btn" onclick="sendInquiry()" id="sendBtn">📩 Send Message</button>
+</div>
+
+  <!-- REPORT / COMPLAINT SECTION -->
+  <div class="report-card">
+    <h3 id="reportTitle">🚩 Report this Business</h3>
+    <p class="report-sub" id="reportSub">
+      Agar koi problem hai is business se related, report karo
+    </p>
+
+    <select id="complaintReason">
+      <option value="">-- Select Reason --</option>
+      <option value="Fraud">Fraud / Scam</option>
+      <option value="Fake Info">Fake Information</option>
+      <option value="Inappropriate">Inappropriate Content</option>
+      <option value="Spam">Spam</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <textarea id="complaintDesc"
+      placeholder="Describe the issue (optional)..."></textarea>
+
+    <button class="report-btn" onclick="fileComplaint()" id="reportBtn">
+      🚩 Submit Report
+    </button>
+  </div>
+
+</div>
+
+<div class="footer" id="footerTxt">© 2026 Aatmanirbhar Nari — Empowering Women Entrepreneurs 🇮🇳</div>
+
+<script>
+let businessId = null;
+
+const langData = {
+  en: {
+    backTxt: "Back", infoTitle: "Business Information", catLabel: "Category", locLabel: "Location", priceLabel: "Price Range", availLabel: "Availability", descTitle: "About This Business", inquiryTitle: "📩 Send Inquiry", inquirySubtitle: "Write your message to the business owner", sendBtn: "📩 Send Message", footerTxt: "© 2026 Aatmanirbhar Nari — Empowering Women Entrepreneurs 🇮🇳", msgPlaceholder: "Type your message here...", alertSuccess: "Inquiry sent successfully!", alertLogin: "Please login first to send inquiry", alertMsg: "Please write a message first",
+    reportTitle: "🚩 Report this Business", reportSub: "If there is any issue related to this business, report it", reasonDefault: "-- Select Reason --", reportBtn: "🚩 Submit Report", complaintSuccess: "Complaint filed successfully", complaintReasonAlert: "Please select a reason"
+  },
+  hi: {
+    backTxt: "वापस", infoTitle: "बिज़नेस जानकारी", catLabel: "श्रेणी", locLabel: "स्थान", priceLabel: "मूल्य सीमा", availLabel: "उपलब्धता", descTitle: "इस बिज़नेस के बारे में", inquiryTitle: "📩 संदेश भेजें", inquirySubtitle: "बिज़नेस मालिक को अपना संदेश लिखें", sendBtn: "📩 संदेश भेजें", footerTxt: "© 2026 आत्मनिर्भर नारी — महिला उद्यमियों को सशक्त बनाना 🇮🇳", msgPlaceholder: "यहाँ अपना संदेश लिखें...", alertSuccess: "संदेश सफलतापूर्वक भेजा गया!", alertLogin: "संदेश भेजने के लिए पहले लॉगिन करें", alertMsg: "कृपया पहले संदेश लिखें",
+    reportTitle: "🚩 इस बिज़नेस की शिकायत करें", reportSub: "अगर इस बिज़नेस से जुड़ी कोई समस्या है तो रिपोर्ट करें", reasonDefault: "-- कारण चुनें --", reportBtn: "🚩 रिपोर्ट सबमिट करें", complaintSuccess: "शिकायत सफलतापूर्वक दर्ज की गई", complaintReasonAlert: "कृपया एक कारण चुनें"
+  }
+};
+
+let currentLang = localStorage.getItem("lang") || "en";
+
+function setLang(lang, el) {
+  currentLang = lang;
+  localStorage.setItem("lang", lang);
+  document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+  el.classList.add("active");
+  applyLang(lang);
+}
+
+function applyLang(lang) {
+  const t = langData[lang];
+  for (let key in t) {
+    const el = document.getElementById(key);
+    if (el) el.innerText = t[key];
+  }
+  const msgEl = document.getElementById("message");
+  if (msgEl) msgEl.placeholder = t.msgPlaceholder;
+
+  // dropdown ka pehla option safely update karo
+  const reasonSelect = document.getElementById("complaintReason");
+  if (reasonSelect && reasonSelect.options.length > 0) {
+    reasonSelect.options[0].text = t.reasonDefault;
+  }
+}
+
+// LOAD BUSINESS
+async function loadBusiness() {
+  const params = new URLSearchParams(window.location.search);
+  businessId = params.get("id");
+
+  if (!businessId) {
+    window.location.href = "business-list.html";
+    return;
+  }
+
+  try {
+    const res = await fetch("http://localhost:5000/api/business/");
+    const data = await res.json();
+
+    const business = data.find(b => b._id === businessId);
+
+    if (!business) {
+      alert("Business list me nahi mila!");
+      window.location.href = "business-list.html";
+      return;
+    }
+
+    document.getElementById("loadingDiv").style.display = "none";
+    document.getElementById("heroSection").style.display = "block";
+    document.getElementById("heroName").innerText = business.businessName;
+    document.getElementById("heroCat").innerText = business.category;
+    document.getElementById("heroLocation").innerText = "📍 " + business.location;
+
+    if (business.image) {
+      document.getElementById("businessPhoto").src = "http://localhost:5000/uploads/" + business.image;
+    } else {
+      document.getElementById("businessPhoto").src = "https://via.placeholder.com/220x220?text=No+Image";
+    }
+
+    document.getElementById("infoCat").innerText = business.category;
+    document.getElementById("infoLoc").innerText = business.location;
+    document.getElementById("infoPrice").innerText = business.priceRange || "N/A";
+    document.getElementById("infoAvail").innerText = business.availability || "N/A";
+
+    if (business.description) {
+      document.getElementById("descCard").style.display = "block";
+      document.getElementById("infoDesc").innerText = business.description;
+    }
+
+    document.getElementById("mainContent").style.display = "block";
+
+    const saved = localStorage.getItem("lang") || "en";
+    const btns = document.querySelectorAll(".lang-btn");
+    if (saved === "hi") btns[1].classList.add("active");
+    else btns[0].classList.add("active");
+    applyLang(saved);
+
+  } catch (err) {
+    console.log(err);
+    document.getElementById("loadingDiv").innerText = "Error loading business";
+  }
+}
+
+async function sendInquiry() {
+  const token = localStorage.getItem("token");
+  const t = langData[currentLang];
+
+  if (!token) {
+    alert(t.alertLogin);
+    window.location.href = "login.html";
+    return;
+  }
+
+  const customerName = document.getElementById("customerName").value.trim();
+  const customerPhone = document.getElementById("customerPhone").value.trim();
+  const preferredContactTime = document.getElementById("preferredTime").value;
+  const message = document.getElementById("message").value.trim();
+
+  if (!customerName || !customerPhone) {
+    alert("Please enter your name and phone number");
+    return;
+  }
+
+  if (!message) {
+    alert(t.alertMsg);
+    return;
+  }
+
+  try {
+    const res = await fetch("http://localhost:5000/api/inquiry/send", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+      },
+      body: JSON.stringify({
+        businessId,
+        customerName,
+        customerPhone,
+        preferredContactTime,
+        message
+      })
+    });
+
+    const data = await res.json();
+    alert(t.alertSuccess);
+
+    document.getElementById("customerName").value = "";
+    document.getElementById("customerPhone").value = "";
+    document.getElementById("preferredTime").value = "";
+    document.getElementById("message").value = "";
+
+  } catch (err) {
+    console.log(err);
+    alert("Error sending message");
+  }
+}
+
+// FILE COMPLAINT
+async function fileComplaint() {
+
+  const token = localStorage.getItem("token");
+  const t = langData[currentLang];
+
+  if (!token) {
+    alert(t.alertLogin);
+    window.location.href = "login.html";
+    return;
+  }
+
+  const reason = document.getElementById("complaintReason").value;
+  const description = document.getElementById("complaintDesc").value;
+
+  if (!reason) {
+    alert(t.complaintReasonAlert);
+    return;
+  }
+
+  try {
+
+    const res = await fetch(
+      "http://localhost:5000/api/complaint/file",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({ businessId, reason, description })
+      }
+    );
+
+    const data = await res.json();
+    alert(t.complaintSuccess);
+
+    document.getElementById("complaintReason").value = "";
+    document.getElementById("complaintDesc").value = "";
+
+  } catch (err) {
+    console.log(err);
+    alert("Error filing complaint");
+  }
+}
+
+loadBusiness();
+</script>
+</body>
+</html>

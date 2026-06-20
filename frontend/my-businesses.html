@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Businesses - Aatmanirbhar Nari</title>
+  <style>
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #FDF6EC;
+      min-height: 100vh;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(179, 42, 78, 0.1);
+    }
+
+    .navbar .logo {
+      color: #B32A4E;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .navbar .back-btn {
+      background: white;
+      color: #B32A4E;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      background: linear-gradient(135deg, #75172F 0%, #B32A4E 100%);
+      padding: 40px 30px;
+      text-align: center;
+      color: white;
+    }
+
+    .page-header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .page-header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* MAIN */
+    .main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .top-bar h2 {
+      font-size: 1rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .add-btn {
+      background: #B32A4E;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .add-btn:hover {
+      background: #B32A4E;
+    }
+
+    /* BUSINESS CARD */
+    .business-card {
+      background: white;
+      border-radius: 16px;
+      padding: 22px 25px;
+      margin-bottom: 15px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      border-left: 5px solid #B32A4E;
+    }
+
+    .business-card.approved {
+      border-left-color: #B32A4E;
+    }
+
+    .business-card.pending {
+      border-left-color: #B32A4E;
+    }
+
+    .card-info h3 {
+      font-size: 1.1rem;
+      color: #1C1C1C;
+      margin-bottom: 8px;
+    }
+
+    .card-meta {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      font-size: 13px;
+      color: #888;
+    }
+
+    .meta-item span {
+      color: #555;
+      font-weight: 500;
+    }
+
+    /* STATUS BADGE */
+    .status-badge {
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .badge-approved {
+      background: #e8f5e9;
+      color: #2D6A4F;
+    }
+
+    .badge-pending {
+      background: #fff3e0;
+      color: #B32A4E;
+    }
+
+    .card-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .delete-btn {
+      background: #fff0f0;
+      color: #c0392b;
+      border: 1px solid #fdd;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .delete-btn:hover {
+      background: #c0392b;
+      color: white;
+    }
+
+    .inquiry-btn {
+      background: #2980b9;
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    .inquiry-btn:hover {
+      background: #1f6391;
+    }
+
+    /* EMPTY STATE */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    }
+
+    .empty-state .empty-icon {
+      font-size: 4rem;
+      margin-bottom: 15px;
+    }
+
+    .empty-state h3 {
+      font-size: 1.2rem;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      color: #999;
+      margin-bottom: 20px;
+    }
+
+    .empty-state a {
+      background: #E8650A;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* STATS */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .stat-box {
+      background: white;
+      border-radius: 12px;
+      padding: 18px 15px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .stat-box h3 {
+      font-size: 1.6rem;
+      color: #E8650A;
+      margin-bottom: 4px;
+    }
+
+    .stat-box p {
+      font-size: 12px;
+      color: #999;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 25px;
+      color: #bbb;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">🌸 Aatmanirbhar Nari</div>
+  <button class="back-btn"
+    onclick="window.location.href='dashboard.html'">
+    ← Dashboard
+  </button>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <h1>🏢 My Businesses</h1>
+  <p>Tumhari sab businesses yahan dikh rahi hain</p>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <h3 id="totalCount">0</h3>
+      <p>Total Businesses</p>
+    </div>
+    <div class="stat-box">
+      <h3 id="approvedCount">0</h3>
+      <p>Approved</p>
+    </div>
+    <div class="stat-box">
+      <h3 id="pendingCount">0</h3>
+      <p>Pending</p>
+    </div>
+  </div>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <h2>My Business List</h2>
+    <a href="business.html" class="add-btn">
+      ➕ New Business
+    </a>
+  </div>
+
+  <!-- LIST -->
+  <div id="businessList">
+    <p style="text-align:center; color:#999;">Loading...</p>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  © 2025 Aatmanirbhar Nari — Empowering Women Entrepreneurs 🇮🇳
+</div>
+
+<script>
+
+const token = localStorage.getItem("token");
+
+if (!token) {
+  window.location.href = "login.html";
+}
+
+// ======================
+// LOAD MY BUSINESSES
+// ======================
+async function loadMyBusinesses() {
+  try {
+
+    const res = await fetch(
+      "http://localhost:5000/api/business/my",
+      {
+        headers: {
+          "Authorization": "Bearer " + token
+        }
+      }
+    );
+
+    const data = await res.json();
+
+    // STATS
+    document.getElementById("totalCount").innerText =
+      data.length;
+
+    document.getElementById("approvedCount").innerText =
+      data.filter(b => b.isApproved).length;
+
+    document.getElementById("pendingCount").innerText =
+      data.filter(b => !b.isApproved).length;
+
+    const container = document.getElementById("businessList");
+
+    // EMPTY STATE
+    if (data.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">🏢</div>
+          <h3>Koi business nahi mili</h3>
+          <p>Abhi tak tumne koi business create nahi ki</p>
+          <a href="create-business.html">
+            ➕ Pehli Business Banao
+          </a>
+        </div>
+      `;
+      return;
+    }
+
+    // RENDER CARDS
+    container.innerHTML = data.map(b => `
+      <div class="business-card ${b.isApproved ? 'approved' : 'pending'}">
+
+        <div class="card-info">
+          <h3>${b.businessName}</h3>
+          <div class="card-meta">
+            <div class="meta-item">
+              📂 Category: <span>${b.category}</span>
+            </div>
+            <div class="meta-item">
+              📍 Location: <span>${b.location}</span>
+            </div>
+            <div class="meta-item">
+              💰 Price: <span>${b.priceRange}</span>
+            </div>
+            <div class="meta-item">
+              🕐 Availability: <span>${b.availability || "N/A"}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-right">
+          <span class="status-badge ${b.isApproved ? 'badge-approved' : 'badge-pending'}">
+            ${b.isApproved ? "✅ Approved" : "⏳ Pending Approval"}
+          </span>
+
+          <button class="inquiry-btn"
+            onclick="window.location.href='inquiry-inbox.html'">
+            📩 View Inquiries
+          </button>
+
+          <button class="delete-btn"
+            onclick="deleteBusiness('${b._id}')">
+            🗑️ Delete
+          </button>
+        </div>
+
+      </div>
+    `).join("");
+
+  } catch (err) {
+    console.log(err);
+    document.getElementById("businessList").innerHTML =
+      "<p style='text-align:center; color:red;'>Error loading businesses</p>";
+  }
+}
+
+// ======================
+// DELETE BUSINESS
+// ======================
+async function deleteBusiness(id) {
+
+  if (!confirm("Kya aap sure hain? Ye business delete ho jayegi."))
+    return;
+
+  try {
+
+    const res = await fetch(
+      `http://localhost:5000/api/business/${id}`,
+      {
+        method: "DELETE",
+        headers: {
+          "Authorization": "Bearer " + token
+        }
+      }
+    );
+
+    const data = await res.json();
+    alert(data.message);
+    loadMyBusinesses();
+
+  } catch (err) {
+    console.log(err);
+    alert("Delete nahi ho saka");
+  }
+}
+
+loadMyBusinesses();
+
+</script>
+
+</body>
+</html>
