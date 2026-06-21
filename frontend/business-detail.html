@@ -342,7 +342,7 @@ async function loadBusiness() {
   }
 
   try {
-    const res = await fetch("http://localhost:5000/api/business/");
+    const res = await fetch("https://aatmanirbhar-nari-backend-rmu6.onrender.com/api/business/");
     const data = await res.json();
 
     const business = data.find(b => b._id === businessId);
@@ -360,7 +360,7 @@ async function loadBusiness() {
     document.getElementById("heroLocation").innerText = "📍 " + business.location;
 
     if (business.image) {
-      document.getElementById("businessPhoto").src = "http://localhost:5000/uploads/" + business.image;
+      document.getElementById("businessPhoto").src = "https://aatmanirbhar-nari-backend-rmu6.onrender.com/uploads/" + business.image;
     } else {
       document.getElementById("businessPhoto").src = "https://via.placeholder.com/220x220?text=No+Image";
     }
@@ -415,7 +415,7 @@ async function sendInquiry() {
   }
 
   try {
-    const res = await fetch("http://localhost:5000/api/inquiry/send", {
+    const res = await fetch("https://aatmanirbhar-nari-backend-rmu6.onrender.com/api/inquiry/send", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -467,7 +467,7 @@ async function fileComplaint() {
   try {
 
     const res = await fetch(
-      "http://localhost:5000/api/complaint/file",
+      "https://aatmanirbhar-nari-backend-rmu6.onrender.com/api/complaint/file",
       {
         method: "POST",
         headers: {

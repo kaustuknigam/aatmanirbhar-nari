@@ -397,7 +397,7 @@ async function loadProfile() {
 
   try {
     const res = await fetch(
-      "http://localhost:5000/api/user/profile",
+      "https://aatmanirbhar-nari-backend-rmu6.onrender.com/api/user/profile",
       {
         headers: {
           Authorization: "Bearer " + token
@@ -421,7 +421,7 @@ async function loadProfile() {
       const imgTag = document.getElementById("avatarImg");
       const textTag = document.getElementById("avatarText");
       
-      imgTag.src = data.profilePic; // Agar server se full URL nahi aata toh: "http://localhost:5000" + data.profilePic
+      imgTag.src = data.profilePic; // Agar server se full URL nahi aata toh: "https://aatmanirbhar-nari-backend-rmu6.onrender.com" + data.profilePic
       imgTag.style.display = "block";
       textTag.style.display = "none";
     }
@@ -452,7 +452,7 @@ async function uploadProfilePic(event) {
   formData.append("profilePic", file); // 'profilePic' field name aapke backend controller ke hisaab se hona chahiye
 
   try {
-    const res = await fetch("http://localhost:5000/api/user/upload-avatar", {
+    const res = await fetch("https://aatmanirbhar-nari-backend-rmu6.onrender.com/api/user/upload-avatar", {
       method: "POST",
       headers: {
         Authorization: "Bearer " + token

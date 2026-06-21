@@ -351,7 +351,7 @@ async function loadMyBusinesses() {
   try {
 
     const res = await fetch(
-      "http://localhost:5000/api/business/my",
+      "https://aatmanirbhar-nari-backend-rmu6.onrender.com/api/business/my",
       {
         headers: {
           "Authorization": "Bearer " + token
@@ -447,7 +447,7 @@ async function deleteBusiness(id) {
   try {
 
     const res = await fetch(
-      `http://localhost:5000/api/business/${id}`,
+      `https://aatmanirbhar-nari-backend-rmu6.onrender.com/api/business/${id}`,
       {
         method: "DELETE",
         headers: {

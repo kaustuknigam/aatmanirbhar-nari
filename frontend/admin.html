@@ -687,7 +687,7 @@ function showTab(tab, el) {
 // ======================
 async function loadBusinesses() {
   try {
-    const res = await fetch("http://localhost:5000/api/admin/businesses", {
+    const res = await fetch("https://aatmanirbhar-nari-backend-rmu6.onrender.com/api/admin/businesses", {
       headers: { "Authorization": "Bearer " + token }
     });
     const data = await res.json();
@@ -764,7 +764,7 @@ function translateCategory(cat) {
 // ======================
 async function loadInquiries() {
   try {
-    const res = await fetch("http://localhost:5000/api/admin/inquiries", {
+    const res = await fetch("https://aatmanirbhar-nari-backend-rmu6.onrender.com/api/admin/inquiries", {
       headers: { "Authorization": "Bearer " + token }
     });
     const data = await res.json();
@@ -816,7 +816,7 @@ function renderInquiryTable() {
 // ======================
 async function loadComplaints() {
   try {
-    const res = await fetch("http://localhost:5000/api/complaint/all", {
+    const res = await fetch("https://aatmanirbhar-nari-backend-rmu6.onrender.com/api/complaint/all", {
       headers: { "Authorization": "Bearer " + token }
     });
     const data = await res.json();
@@ -880,7 +880,7 @@ function renderComplaintTable() {
 
 async function updateComplaintStatus(id, status) {
   try {
-    await fetch(`http://localhost:5000/api/complaint/status/${id}`, {
+    await fetch(`https://aatmanirbhar-nari-backend-rmu6.onrender.com/api/complaint/status/${id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -901,7 +901,7 @@ async function updateComplaintStatus(id, status) {
 // ======================
 async function approveBusiness(id) {
   try {
-    const res = await fetch(`http://localhost:5000/api/admin/approve/${id}`, {
+    const res = await fetch(`https://aatmanirbhar-nari-backend-rmu6.onrender.com/api/admin/approve/${id}`, {
       method: "PUT",
       headers: { "Authorization": "Bearer " + token }
     });
@@ -921,7 +921,7 @@ async function rejectBusiness(id) {
   if (!confirm(lang.confirmMsg)) return;
 
   try {
-    const res = await fetch(`http://localhost:5000/api/admin/reject/${id}`, {
+    const res = await fetch(`https://aatmanirbhar-nari-backend-rmu6.onrender.com/api/admin/reject/${id}`, {
       method: "DELETE",
       headers: { "Authorization": "Bearer " + token }
     });

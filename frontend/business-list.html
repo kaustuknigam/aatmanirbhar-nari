@@ -660,7 +660,7 @@ function getCurrentFiltered() {
 async function loadBusinesses() {
   try {
 
-    const res = await fetch("http://localhost:5000/api/business/");
+    const res = await fetch("https://aatmanirbhar-nari-backend-rmu6.onrender.com/api/business/");
     const data = await res.json();
 
     allBusinesses = data.filter(b => b.isApproved === true);
@@ -781,7 +781,7 @@ async function sendInquiry(businessId) {
   try {
 
     const res = await fetch(
-      "http://localhost:5000/api/inquiry/send",
+      "https://aatmanirbhar-nari-backend-rmu6.onrender.com/api/inquiry/send",
       {
         method: "POST",
         headers: {

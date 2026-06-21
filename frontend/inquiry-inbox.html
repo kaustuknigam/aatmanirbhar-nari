@@ -321,7 +321,7 @@ async function loadInbox() {
   try {
 
     const res = await fetch(
-      "http://localhost:5000/api/inquiry/my-inbox",
+      "https://aatmanirbhar-nari-backend-rmu6.onrender.com/api/inquiry/my-inbox",
       {
         headers: {
           "Authorization": "Bearer " + token
@@ -439,7 +439,7 @@ async function updateStatus(inquiryId, newStatus) {
   try {
 
     const res = await fetch(
-      `http://localhost:5000/api/inquiry/status/${inquiryId}`,
+      `https://aatmanirbhar-nari-backend-rmu6.onrender.com/api/inquiry/status/${inquiryId}`,
       {
         method: "PUT",
         headers: {

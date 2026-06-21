@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api/auth";
+const API_URL = "https://aatmanirbhar-nari-backend-rmu6.onrender.com/api/auth";
 
 // ======================
 // REGISTER
