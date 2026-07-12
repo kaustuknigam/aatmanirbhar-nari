@@ -65,14 +65,14 @@ router.get("/", async (req, res) => {
     });
   }
 });
-
 // 3. GET MY BUSINESS
 router.get("/my", authMiddleware, async (req, res) => {
   try {
-
     const data = await Business.find({
       ownerId: req.user.id
     });
+
+    res.json(data); // ✅ YE LINE ADD KI
 
   } catch (err) {
     res.status(500).json({
@@ -80,6 +80,7 @@ router.get("/my", authMiddleware, async (req, res) => {
     });
   }
 });
+
 
 // 4. DELETE BUSINESS
 router.delete("/:id", authMiddleware, async (req, res) => {
