@@ -359,11 +359,18 @@ async function loadBusiness() {
     document.getElementById("heroCat").innerText = business.category;
     document.getElementById("heroLocation").innerText = "📍 " + business.location;
 
-    if (business.image) {
-      document.getElementById("businessPhoto").src = "https://aatmanirbhar-nari-backend-rmu6.onrender.com/uploads/" + business.image;
-    } else {
-      document.getElementById("businessPhoto").src = "https://via.placeholder.com/220x220?text=No+Image";
-    }
+    if (business.image && business.image.startsWith("http")) {
+  // Cloudinary URL — seedha use karo
+  document.getElementById("businessPhoto").src = business.image;
+} else if (business.image) {
+  // Purani local image — Render se load karo
+  document.getElementById("businessPhoto").src = "https://aatmanirbhar-nari-backend-rmu6.onrender.com/uploads/" + business.image;
+} else {
+  // Koi image nahi
+  document.getElementById("businessPhoto").src = "https://via.placeholder.com/220x220?text=No+Image";
+}
+
+    
 
     document.getElementById("infoCat").innerText = business.category;
     document.getElementById("infoLoc").innerText = business.location;

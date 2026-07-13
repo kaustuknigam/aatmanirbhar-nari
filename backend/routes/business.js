@@ -31,9 +31,7 @@ router.post(
         experienceLevel: req.body.experienceLevel,
 
         // ✅ IMAGE SAVE (Aapke schema me field ka naam 'image' hai toh yahan sahi hai)
-        image: req.file
-          ? req.file.filename
-          : ""
+        image: req.file ? req.file.path : ""
       });
 
       await business.save();
